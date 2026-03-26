@@ -1,0 +1,16 @@
+packages:
+  "framer-motion": "For buttery smooth scroll-triggered entry animations and page transitions"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility for merging tailwind classes without style conflicts"
+
+images:
+  - path: "artifacts/taking-flight/public/images/hero-bg.png"
+    description: "Abstract extremely dark geometric mesh background, minimal, elegant, deep charcoal and black with very faint, subtle warm gold/amber light leaks, premium luxury startup aesthetic"
+    aspect_ratio: "16:9"
+  - path: "artifacts/taking-flight/public/images/texture-glow.png"
+    description: "Abstract very dark background with subtle topographic or fluid line art, extremely faint amber/gold glow in the corner, refined and minimal"
+    aspect_ratio: "16:9"
+
+notes:
+  - This is a single-page scrolling static marketing site.
+  - No backend or API integration is required as per implementation notes.

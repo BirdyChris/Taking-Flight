@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Taking Flight"
+version = "1.0.0"
+id = "artifacts/taking-flight"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22361
+
+[services.development]
+run = "pnpm --filter @workspace/taking-flight run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/taking-flight", "run", "build" ]
+publicDir = "artifacts/taking-flight/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22361"
+BASE_PATH = "/"

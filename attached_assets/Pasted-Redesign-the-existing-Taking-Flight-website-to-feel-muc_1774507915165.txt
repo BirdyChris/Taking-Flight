@@ -1,0 +1,184 @@
+Redesign the existing Taking Flight website to feel much closer in style, structure, and polish to https://www.komodolabs.io/ while keeping Taking Flight’s own brand, business, and content focus intact.
+
+Current site reference:
+https://takingflight.com.au/
+
+Goal:
+Create a modern, premium, minimal, founder-focused consultancy website for Taking Flight. The current site feels dated, repetitive, and too generic. I want the new version to feel sharper, more confident, more curated, and more “high-trust boutique advisory” — similar to the clean, personal, modern, dark-themed, high-end feel of Komodo Labs.
+
+Important:
+Do NOT copy Komodo Labs verbatim.
+Use it as design inspiration only.
+The result should feel original and tailored to Taking Flight.
+
+Brand positioning to reflect:
+Taking Flight is a boutique advisory, strategy, business development, creative development, and project support studio helping inventors, founders, startups, and emerging ventures.
+The tone should feel:
+- intelligent
+- credible
+- clear
+- founder-friendly
+- strategic
+- premium but approachable
+- Australian, practical, and human
+
+Design direction:
+- Dark, modern, elegant interface
+- Minimal aesthetic with strong typography
+- Plenty of spacing and clean visual hierarchy
+- Smooth scroll and subtle animations
+- Premium startup / innovation consultancy feel
+- Personal and bespoke rather than corporate
+- Responsive across desktop and mobile
+- Fast-loading and SEO-friendly
+
+Visual inspiration from Komodo Labs to borrow loosely:
+- clean hero section
+- strong typography
+- restrained color palette
+- elegant section spacing
+- confident call-to-actions
+- modern founder/operator feel
+- simple but high-end service cards
+- editorial/blog-style content blocks
+- polished navigation and footer
+- subtle motion, hover states, and transitions
+
+Suggested site structure:
+1. Header / Nav
+- Logo: Taking Flight
+- Nav links: Home, About, Services, Work, Insights, Contact
+- Primary CTA button: Book a Call or Get in Touch
+
+2. Hero section
+- Strong headline that instantly explains Taking Flight
+- Short supporting paragraph
+- Two CTAs
+- Optional founder image, abstract graphic, or subtle visual motif
+- Add a refined secondary text block or “terminal/stat-style” panel inspired by Komodo Labs, but adapted to consultancy/business strategy
+
+Example direction for hero copy:
+“Big ideas, given wings.”
+or
+“Strategy, business development, and creative support for founders building what’s next.”
+or
+“We help inventors, startups, and emerging ventures move from idea to traction.”
+
+3. About section
+- Introduce Taking Flight as a bespoke consultancy / advisory studio
+- Emphasise support for founders, inventors, startups, and innovation-led projects
+- Make this concise, modern, and believable
+- Include a “why Taking Flight” angle: practical support, strategic clarity, trusted sounding board, commercial thinking
+
+4. Services section
+Present services as clean modern cards or blocks.
+Core services to include:
+- Business Strategy
+- Business Development
+- Founder Advisory
+- Go-To-Market Support
+- Creative Development
+- Project Support
+- Innovation / IP Commercialisation Support
+
+Each service should have:
+- short clear description
+- a few relevant keywords/tags
+- optional learn more link or anchor interaction
+
+5. Work / Featured engagement section
+- Showcase selected types of work or client categories rather than relying on vague generic text
+- Frame this as “Who we work with” or “How we help”
+- Potential categories:
+  - inventors
+  - startups
+  - early-stage ventures
+  - innovation projects
+  - sustainability-led businesses
+  - strategic partnerships
+- Include a stronger, more curated presentation than the current site
+
+6. Process section
+Inspired by Komodo’s “How I work” section, but adapted for Taking Flight.
+Suggested 4-step flow:
+- Discover
+- Clarify
+- Build Momentum
+- Connect / Launch / Grow
+Each step should have a short, clear explanation.
+
+7. Social proof / credibility section
+- Add logos if available
+- Add a concise trust-building strip
+- Could include items like:
+  - founder-focused
+  - strategic and practical
+  - boutique and bespoke
+  - innovation-friendly
+  - commercially minded
+
+8. Insights / thinking section
+- Add a modern section for articles, ideas, or commentary
+- Even if content is placeholder for now, structure it as an “Insights” area
+- This should feel editorial and thoughtful
+
+9. Final CTA section
+- Strong close encouraging contact
+- Clear invitation to discuss projects, ideas, growth, partnerships, or strategy
+- Keep it warm but confident
+
+10. Footer
+- concise navigation
+- email
+- location: Northern Rivers / NSW / Australia
+- LinkedIn and other socials if available
+- clean copyright line
+
+Content notes:
+Use the existing site’s themes and services as source material, but rewrite all copy so it sounds modern, concise, confident, and premium.
+Avoid fluffy corporate jargon.
+Avoid repetitive blocks from the current site.
+Avoid outdated WordPress-style layouts.
+Do not overuse stock imagery.
+The site should feel like a sharp, modern consultancy brand.
+
+Technical build requirements:
+- Build as a clean modern React site (preferably Next.js if suitable, otherwise a polished React/Vite build)
+- Use reusable components
+- Mobile responsive
+- Use smooth scrolling
+- Add subtle motion/animation
+- Use accessible color contrast
+- Optimise for performance
+- Include SEO-friendly headings and metadata
+- Make it easy to update content later
+- Structure code clearly
+
+Style requirements:
+- Dark background with refined accent color(s)
+- Strong modern sans-serif typography
+- Large headline sizing
+- Clean cards, grids, dividers, and section rhythm
+- Premium whitespace
+- Subtle gradients, blur, or glow only if tasteful
+- No clutter
+- No cheesy startup clichés
+- No overly bright or childish colors
+
+Deliverables:
+1. A complete redesigned homepage
+2. Supporting pages or sections for About, Services, Work/Featured, Insights, and Contact
+3. Polished placeholder copy where needed
+4. A cohesive design system that feels premium and consistent
+5. Ready-to-edit components for future updates
+
+Extra instruction:
+Before building, review both websites and extract the best design cues from Komodo Labs and the main business/service themes from Taking Flight. Then create an original design that clearly feels like “Taking Flight, but elevated.”
+
+Please prioritise:
+- clarity of positioning
+- premium design
+- modern credibility
+- simple navigation
+- concise persuasive copy
+- founder/startup appeal
