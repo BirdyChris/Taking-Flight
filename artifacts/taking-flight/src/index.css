@@ -49,24 +49,24 @@
   --popover: 0 0% 5%;
   --popover-foreground: 0 0% 98%;
   
-  --primary: 41 60% 55%; /* Warm Amber/Gold */
+  --primary: 72 100% 51%; /* Neon Lime #CFF504 */
   --primary-foreground: 0 0% 4%;
   
-  --secondary: 0 0% 12%;
+  --secondary: 0 0% 11%;
   --secondary-foreground: 0 0% 98%;
   
-  --muted: 0 0% 12%;
-  --muted-foreground: 0 0% 65%;
+  --muted: 0 0% 11%;
+  --muted-foreground: 0 0% 60%;
   
-  --accent: 41 60% 55%;
+  --accent: 72 100% 51%;
   --accent-foreground: 0 0% 4%;
   
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
   
-  --border: 0 0% 14%;
-  --input: 0 0% 14%;
-  --ring: 41 60% 55%;
+  --border: 0 0% 13%;
+  --input: 0 0% 13%;
+  --ring: 72 100% 51%;
   
   --radius: 0.75rem;
 }
@@ -99,7 +99,7 @@
     @apply bg-card/40 backdrop-blur-xl border border-white/5 shadow-2xl;
   }
 
-  .text-gradient-gold {
-    @apply bg-gradient-to-br from-[#f8df96] via-[#c9a84c] to-[#8a702b] bg-clip-text text-transparent;
+  .text-gradient-neon {
+    @apply bg-gradient-to-br from-[#e8ff85] via-[#cff504] to-[#8fb800] bg-clip-text text-transparent;
   }
 }
