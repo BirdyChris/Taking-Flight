@@ -26,7 +26,7 @@ export function About() {
         <div className="grid lg:grid-cols-12 gap-16 lg:gap-8">
           <div className="lg:col-span-5 flex flex-col justify-center">
             <FadeIn>
-              <h2 className="text-primary font-medium tracking-wide uppercase text-sm mb-4">
+              <h2 className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-4">
                 About The Studio
               </h2>
               <h3 className="font-display text-4xl lg:text-5xl font-medium text-foreground leading-[1.1] mb-6">

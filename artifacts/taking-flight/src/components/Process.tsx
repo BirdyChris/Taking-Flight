@@ -37,7 +37,7 @@ export function Process() {
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <FadeIn className="mb-16 lg:mb-24">
-          <h2 className="text-primary font-medium tracking-wide uppercase text-sm mb-4">
+          <h2 className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-4">
             How We Work
           </h2>
           <h3 className="font-display text-4xl lg:text-5xl font-medium text-foreground leading-[1.1]">
@@ -55,7 +55,7 @@ export function Process() {
               )}
               
               <div className="relative z-10 flex flex-col">
-                <div className="w-12 h-12 rounded-full bg-background border border-primary/30 text-primary flex items-center justify-center font-display font-medium text-lg mb-6 shadow-[0_0_15px_rgba(207,245,4,0.18)]">
+                <div className="w-12 h-12 rounded-full bg-background border border-primary/30 text-primary flex items-center justify-center font-mono font-medium text-sm mb-6 shadow-[0_0_15px_rgba(207,245,4,0.18)]">
                   {step.num}
                 </div>
                 <h4 className="text-xl font-medium text-foreground mb-3">{step.title}</h4>

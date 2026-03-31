@@ -32,7 +32,7 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
         {/* Logo */}
         <a href="#" className="flex items-center gap-2 group z-50">
-          <span className="font-display font-bold text-xl tracking-wide text-foreground group-hover:text-primary transition-colors">
+          <span className="font-mono font-semibold text-lg tracking-wider text-foreground group-hover:text-primary transition-colors">
             Taking Flight
           </span>
         </a>

@@ -4,7 +4,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 lg:gap-8 mb-16">
           <div className="md:col-span-2">
-            <a href="#" className="font-display font-bold text-2xl tracking-wide text-foreground mb-6 block">
+            <a href="#" className="font-mono font-semibold text-xl tracking-widest text-foreground mb-6 block">
               Taking Flight
             </a>
             <p className="text-muted-foreground max-w-sm leading-relaxed text-sm">
