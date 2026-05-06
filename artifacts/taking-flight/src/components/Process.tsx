@@ -25,7 +25,7 @@ const STEPS = [
 
 export function Process() {
   return (
-    <section id="process" className="py-24 lg:py-32 relative">
+    <section id="process" className="py-24 lg:py-32 relative overflow-hidden">
       <div className="absolute inset-0 z-0">
         <img
           src={`${import.meta.env.BASE_URL}images/texture-glow.png`}

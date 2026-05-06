@@ -40,7 +40,8 @@ const RIC_CREDENTIALS = [
 
 export function About() {
   return (
-    <section id="about" className="py-24 lg:py-32 bg-background relative z-10">
+    <section id="about" className="py-24 lg:py-32 bg-background relative z-10 overflow-hidden">
+      <img src={`${import.meta.env.BASE_URL}images/hero-bg.png`} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-[0.07] mix-blend-screen pointer-events-none select-none" />
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
         {/* Studio intro */}

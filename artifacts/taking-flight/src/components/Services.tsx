@@ -42,7 +42,8 @@ const SERVICES = [
 
 export function Services() {
   return (
-    <section id="services" className="py-24 lg:py-32 bg-[#080808] relative">
+    <section id="services" className="py-24 lg:py-32 bg-[#080808] relative overflow-hidden">
+      <img src={`${import.meta.env.BASE_URL}images/hero-bg.png`} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-[0.07] mix-blend-screen pointer-events-none select-none" />
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <FadeIn className="text-center max-w-3xl mx-auto mb-16 lg:mb-24">
           <h2 className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-4">

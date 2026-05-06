@@ -5,23 +5,17 @@ import largeLogo from "@assets/TF_Website_Large_Logo_1778033942979.png";
 export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden">
-      {/* Background Image & Overlay */}
+      {/* Background: large logo as full-bleed hero image */}
       <div className="absolute inset-0 z-0">
-        <img
-          src={`${import.meta.env.BASE_URL}images/hero-bg.png`}
-          alt="Abstract dark background"
-          className="w-full h-full object-cover opacity-60 mix-blend-screen"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/80 to-background"></div>
-        {/* Faint glow top right */}
-        <div className="absolute -top-[30%] -right-[10%] w-[70%] h-[70%] rounded-full bg-primary/10 blur-[120px] pointer-events-none"></div>
-        {/* Large bird mark — centred, blended into background */}
         <img
           src={largeLogo}
           alt=""
           aria-hidden="true"
-          className="absolute left-1/2 -translate-x-1/2 top-[48%] -translate-y-1/2 w-[90%] max-w-[1100px] opacity-[0.32] mix-blend-screen pointer-events-none select-none"
+          className="w-full h-full object-cover object-center opacity-80"
         />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/55 to-background"></div>
+        {/* Faint gold glow top right */}
+        <div className="absolute -top-[30%] -right-[10%] w-[70%] h-[70%] rounded-full bg-primary/8 blur-[120px] pointer-events-none"></div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full flex flex-col items-center text-center">

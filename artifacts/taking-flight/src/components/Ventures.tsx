@@ -50,7 +50,8 @@ const VENTURES = [
 
 export function Ventures() {
   return (
-    <section id="ventures" className="py-24 lg:py-32 bg-background border-t border-white/5">
+    <section id="ventures" className="py-24 lg:py-32 bg-background border-t border-white/5 relative overflow-hidden">
+      <img src={`${import.meta.env.BASE_URL}images/hero-bg.png`} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-[0.07] mix-blend-screen pointer-events-none select-none" />
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <FadeIn className="mb-16 lg:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
