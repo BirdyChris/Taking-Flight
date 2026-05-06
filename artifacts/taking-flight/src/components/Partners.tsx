@@ -3,13 +3,14 @@ import { FadeIn } from "./FadeIn";
 const CLIENTS = [
   { name: "START", src: "https://takingflight.com.au/wp-content/uploads/2024/08/START-LOGO.png" },
   { name: "MF", src: "https://takingflight.com.au/wp-content/uploads/2024/08/MF_color.png" },
-  { name: "Sense", src: "https://takingflight.com.au/wp-content/uploads/2024/08/Sense-color.png" },
+  { name: "Sense DMC", src: "/images/client-sense-dmc.png" },
   { name: "Tiger Wolf", src: "https://takingflight.com.au/wp-content/uploads/2024/08/Tiger_Wolf-Color.png" },
-  { name: "Electric Owl", src: "https://takingflight.com.au/wp-content/uploads/2024/08/Electric-owl_color.png" },
+  { name: "Electric Owl", src: "/images/client-electric-owl.png" },
   { name: "Green", src: "https://takingflight.com.au/wp-content/uploads/2024/08/green-logo-1.png" },
   { name: "ESS", src: "https://takingflight.com.au/wp-content/uploads/2024/08/energy-systems-services-ESS-logo-100-wt2-1.png" },
   { name: "Ecoce", src: "https://takingflight.com.au/wp-content/uploads/2024/08/Ecoce-color.png" },
-  { name: "Logo 04", src: "https://takingflight.com.au/wp-content/uploads/2024/08/logo_04-Color.png" },
+  { name: "Liberate Style", src: "/images/client-liberate.png" },
+  { name: "Boss Birdy", src: "/images/client-boss-birdy.png" },
 ];
 
 export function Partners() {
