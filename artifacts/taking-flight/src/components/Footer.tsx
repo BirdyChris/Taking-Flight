@@ -10,7 +10,7 @@ export function Footer() {
               <img
                 src={logoImg}
                 alt="Taking Flight"
-                className="h-12 w-auto mix-blend-screen"
+                className="h-20 w-auto mix-blend-screen"
               />
             </a>
             <p className="text-muted-foreground max-w-sm leading-relaxed text-sm">

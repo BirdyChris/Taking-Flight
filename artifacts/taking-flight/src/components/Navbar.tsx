@@ -37,7 +37,7 @@ export function Navbar() {
           <img
             src={logoImg}
             alt="Taking Flight"
-            className="h-10 w-auto mix-blend-screen"
+            className="h-14 w-auto mix-blend-screen"
           />
         </a>
 

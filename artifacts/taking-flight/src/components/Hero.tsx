@@ -48,7 +48,7 @@ export function Hero() {
         <FadeIn delay={0.4} className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
           <a
             href="#contact"
-            className="w-full sm:w-auto px-8 py-4 rounded-full font-semibold bg-primary text-primary-foreground hover:bg-primary/90 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_0_40px_rgba(207,245,4,0.25)]"
+            className="w-full sm:w-auto px-8 py-4 rounded-full font-semibold bg-primary text-primary-foreground hover:bg-primary/90 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_0_40px_rgba(255,191,0,0.30)]"
           >
             Start a Conversation
             <ArrowRight size={18} />

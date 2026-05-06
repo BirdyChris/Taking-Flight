@@ -55,7 +55,7 @@ export function Process() {
               )}
               
               <div className="relative z-10 flex flex-col">
-                <div className="w-12 h-12 rounded-full bg-background border border-primary/30 text-primary flex items-center justify-center font-mono font-medium text-sm mb-6 shadow-[0_0_15px_rgba(207,245,4,0.18)]">
+                <div className="w-12 h-12 rounded-full bg-background border border-primary/30 text-primary flex items-center justify-center font-mono font-medium text-sm mb-6 shadow-[0_0_15px_rgba(255,191,0,0.22)]">
                   {step.num}
                 </div>
                 <h4 className="text-xl font-medium text-foreground mb-3">{step.title}</h4>
