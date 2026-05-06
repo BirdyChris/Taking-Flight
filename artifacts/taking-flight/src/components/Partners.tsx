@@ -1,14 +1,14 @@
 import { FadeIn } from "./FadeIn";
 
 const CLIENTS = [
-  { name: "START", src: "https://takingflight.com.au/wp-content/uploads/2024/08/START-LOGO.png" },
-  { name: "MF", src: "https://takingflight.com.au/wp-content/uploads/2024/08/MF_color.png" },
+  { name: "StartInno", src: "/images/client-start.png" },
+  { name: "Motion Films", src: "/images/client-mf.png" },
   { name: "Sense DMC", src: "/images/client-sense-dmc.jpg" },
-  { name: "Tiger Wolf", src: "https://takingflight.com.au/wp-content/uploads/2024/08/Tiger_Wolf-Color.png" },
-  { name: "Electric Owl", src: "/images/client-electric-owl.jpg" },
-  { name: "Green", src: "https://takingflight.com.au/wp-content/uploads/2024/08/green-logo-1.png" },
-  { name: "ESS", src: "https://takingflight.com.au/wp-content/uploads/2024/08/energy-systems-services-ESS-logo-100-wt2-1.png" },
-  { name: "Ecoce", src: "/images/client-ecoce.jpg" },
+  { name: "Tiger Wolf", src: "/images/client-tiger-wolf.png" },
+  { name: "Electric Owl", src: "/images/client-electric-owl.png" },
+  { name: "Green Building Centre", src: "/images/client-green.png" },
+  { name: "ESS", src: "/images/client-ess.png" },
+  { name: "Ecoce", src: "/images/client-ecoce.png" },
   { name: "Liberate Style", src: "/images/client-liberate.png" },
   { name: "Boss Birdy", src: "/images/client-boss-birdy.jpg" },
   { name: "Blackbird", src: "/images/client-blackbird.jpg" },
