@@ -2,17 +2,17 @@ import { FadeIn } from "./FadeIn";
 
 const CLIENTS = [
   { name: "StartInno", src: "/images/client-start.png" },
-  { name: "Motion Films", src: "/images/client-mf.png" },
+  { name: "Motion Films", src: "/images/client-mf.png", large: true },
   { name: "Sense DMC", src: "/images/client-sense-dmc.jpg" },
   { name: "Tiger Wolf", src: "/images/client-tiger-wolf.png" },
   { name: "Electric Owl", src: "/images/client-electric-owl.png" },
   { name: "Green Building Centre", src: "/images/client-green.png" },
   { name: "ESS", src: "/images/client-ess.png" },
-  { name: "Ecoce", src: "/images/client-ecoce.png" },
+  { name: "Ecoce", src: "/images/client-ecoce.png", large: true },
   { name: "Liberate Style", src: "/images/client-liberate.png" },
-  { name: "Boss Birdy", src: "/images/client-boss-birdy.jpg" },
+  { name: "Boss Birdy", src: "/images/client-boss-birdy.jpg", large: true },
   { name: "Blackbird", src: "/images/client-blackbird.jpg" },
-  { name: "Drive + Deliver", src: "/images/client-drive-deliver.jpg" },
+  { name: "Drive + Deliver", src: "/images/client-drive-deliver.jpg", large: true },
   { name: "Drop Bird", src: "/images/client-dropbird.jpg" },
   { name: "Mountain Air Projects", src: "/images/client-mountain-air.jpg" },
   { name: "Jali", src: "/images/client-jali.jpg" },
@@ -48,7 +48,7 @@ export function Partners() {
               <img
                 src={client.src}
                 alt={client.name}
-                className="h-12 w-auto max-w-[140px] object-contain"
+                className={`w-auto object-contain ${client.large ? "h-16 max-w-[155px]" : "h-12 max-w-[140px]"}`}
               />
             </div>
           ))}
