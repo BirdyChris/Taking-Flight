@@ -1,5 +1,5 @@
 import { FadeIn } from "./FadeIn";
-import { Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export function Cta() {
   return (
@@ -16,22 +16,13 @@ export function Cta() {
             Whether you're at day one or navigating your next growth stage — we'd love to talk.
           </p>
           
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <a
-              href="mailto:hello@takingflight.com.au"
-              className="px-8 py-4 rounded-full font-semibold bg-primary text-primary-foreground hover:bg-primary/90 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 shadow-[0_0_30px_rgba(255,191,0,0.25)] w-full sm:w-auto text-lg"
-            >
-              Book a Discovery Call
-            </a>
-            
-            <a 
-              href="mailto:hello@takingflight.com.au" 
-              className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors font-medium px-4 py-2"
-            >
-              <Mail size={20} />
-              hello@takingflight.com.au
-            </a>
-          </div>
+          <a
+            href="/contact"
+            className="inline-flex items-center gap-2 px-10 py-4 rounded-full font-semibold bg-primary text-primary-foreground hover:bg-primary/90 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 shadow-[0_0_30px_rgba(255,191,0,0.25)] text-lg"
+          >
+            Book a Discovery Call
+            <ArrowRight size={18} />
+          </a>
         </FadeIn>
       </div>
     </section>

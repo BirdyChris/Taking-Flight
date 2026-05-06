@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { name: "Services", href: "#services" },
   { name: "Process", href: "#process" },
   { name: "Insights", href: "#insights" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
@@ -33,7 +34,7 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
         {/* Logo */}
-        <a href="#" className="flex items-center z-50">
+        <a href="/" className="flex items-center z-50">
           <img
             src={logoImg}
             alt="Taking Flight"
@@ -55,10 +56,10 @@ export function Navbar() {
             ))}
           </div>
           <a
-            href="#contact"
+            href="/contact"
             className="px-5 py-2.5 rounded-full text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all duration-300"
           >
-            Book a Call
+            Book a Discovery Call
           </a>
         </nav>
 
@@ -91,11 +92,11 @@ export function Navbar() {
                 </a>
               ))}
               <a
-                href="#contact"
+                href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
                 className="mt-4 px-8 py-4 rounded-full text-lg font-semibold bg-primary text-primary-foreground"
               >
-                Book a Call
+                Book a Discovery Call
               </a>
             </motion.div>
           )}
