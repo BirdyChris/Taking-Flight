@@ -13,6 +13,9 @@ const CLIENTS = [
   { name: "Boss Birdy", src: "/images/client-boss-birdy.png" },
   { name: "Blackbird", src: "/images/client-blackbird.png" },
   { name: "Drive + Deliver", src: "/images/client-drive-deliver.png" },
+  { name: "Drop Bird", src: "/images/client-dropbird.png" },
+  { name: "Mountain Air Projects", src: "/images/client-mountain-air.png" },
+  { name: "Jali", src: "/images/client-jali.png" },
 ];
 
 export function Partners() {
