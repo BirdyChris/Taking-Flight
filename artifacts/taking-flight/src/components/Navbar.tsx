@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils";
 import logoImg from "@assets/TF_Website_header_footer_image_1778033942968.png";
 
 const NAV_LINKS = [
-  { name: "About", href: "#about" },
-  { name: "Ventures", href: "#ventures" },
-  { name: "Services", href: "#services" },
-  { name: "Process", href: "#process" },
-  { name: "Insights", href: "#insights" },
+  { name: "About", href: "/#about" },
+  { name: "Ventures", href: "/#ventures" },
+  { name: "Services", href: "/#services" },
+  { name: "Process", href: "/#process" },
+  { name: "Insights", href: "/#insights" },
   { name: "Contact", href: "/contact" },
 ];
 
