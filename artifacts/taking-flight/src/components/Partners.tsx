@@ -1,10 +1,17 @@
 import { FadeIn } from "./FadeIn";
 
 const CLIENTS = [
+  { name: "START", src: "https://takingflight.com.au/wp-content/uploads/2024/08/START-LOGO.png" },
+  { name: "MF", src: "https://takingflight.com.au/wp-content/uploads/2024/08/MF_color.png" },
   { name: "Sense DMC", src: "/images/client-sense-dmc.jpg" },
+  { name: "Tiger Wolf", src: "https://takingflight.com.au/wp-content/uploads/2024/08/Tiger_Wolf-Color.png" },
+  { name: "Electric Owl", src: "/images/client-electric-owl.jpg" },
+  { name: "Green", src: "https://takingflight.com.au/wp-content/uploads/2024/08/green-logo-1.png" },
+  { name: "ESS", src: "https://takingflight.com.au/wp-content/uploads/2024/08/energy-systems-services-ESS-logo-100-wt2-1.png" },
   { name: "Ecoce", src: "/images/client-ecoce.jpg" },
   { name: "Liberate Style", src: "/images/client-liberate.png" },
   { name: "Boss Birdy", src: "/images/client-boss-birdy.jpg" },
+  { name: "Blackbird", src: "/images/client-blackbird.jpg" },
   { name: "Drive + Deliver", src: "/images/client-drive-deliver.jpg" },
   { name: "Drop Bird", src: "/images/client-dropbird.jpg" },
   { name: "Mountain Air Projects", src: "/images/client-mountain-air.jpg" },
