@@ -36,12 +36,12 @@ export function Partners() {
           {doubled.map((client, i) => (
             <div
               key={`${client.name}-${i}`}
-              className="flex-shrink-0 h-12 flex items-center justify-center px-4"
+              className="flex-shrink-0 h-16 flex items-center justify-center px-6"
             >
               <img
                 src={client.src}
                 alt={client.name}
-                className="h-10 w-auto max-w-[140px] object-contain grayscale brightness-150 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-500"
+                className="h-14 w-auto max-w-[180px] object-contain grayscale brightness-150 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-500"
               />
             </div>
           ))}
