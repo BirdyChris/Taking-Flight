@@ -50,7 +50,7 @@ export function About() {
               <h2 className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-4">
                 About The Studio
               </h2>
-              <h3 className="font-display text-5xl lg:text-6xl font-medium text-foreground leading-[1.1] mb-6">
+              <h3 className="font-display text-6xl lg:text-8xl font-medium text-foreground leading-[1.05] mb-6">
                 We turn great ideas into real businesses.
               </h3>
               <p className="text-lg text-muted-foreground leading-relaxed">
@@ -88,7 +88,7 @@ export function About() {
 
               {/* Bio — left */}
               <div className="lg:col-span-8 lg:order-1 order-2">
-                <h3 className="font-display text-5xl lg:text-6xl font-medium text-foreground mb-2">
+                <h3 className="font-display text-6xl lg:text-8xl font-medium text-foreground mb-2">
                   Chris Bird
                 </h3>
                 <p className="text-primary font-mono text-xs tracking-widest uppercase mb-8">
@@ -168,7 +168,7 @@ export function About() {
 
               {/* Bio */}
               <div className="lg:col-span-8">
-                <h3 className="font-display text-5xl lg:text-6xl font-medium text-foreground mb-2">
+                <h3 className="font-display text-6xl lg:text-8xl font-medium text-foreground mb-2">
                   Ric Richardson
                 </h3>
                 <p className="text-primary font-mono text-xs tracking-widest uppercase mb-8">

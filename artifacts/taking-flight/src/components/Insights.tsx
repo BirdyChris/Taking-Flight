@@ -28,7 +28,7 @@ export function Insights() {
             <h2 className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-4">
               Insights
             </h2>
-            <h3 className="font-display text-5xl lg:text-6xl font-medium text-foreground leading-[1.1]">
+            <h3 className="font-display text-6xl lg:text-8xl font-medium text-foreground leading-[1.05]">
               Thinking out loud.
             </h3>
           </FadeIn>
