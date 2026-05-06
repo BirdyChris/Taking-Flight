@@ -48,7 +48,7 @@ export function About() {
         <div className="grid lg:grid-cols-12 gap-16 lg:gap-8 mb-24 lg:mb-32">
           <div className="lg:col-span-5 flex flex-col justify-center">
             <FadeIn>
-              <h2 className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-4">
+              <h2 className="text-primary font-mono font-medium tracking-[0.15em] uppercase text-xs mb-4">
                 About The Studio
               </h2>
               <h3 className="font-display text-6xl lg:text-8xl font-medium text-foreground leading-[1.05] mb-6">
@@ -82,7 +82,7 @@ export function About() {
         {/* Chris Bird profile */}
         <FadeIn>
           <div className="border-t border-white/5 pt-20 mb-20 lg:mb-28">
-            <h2 className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-14">
+            <h2 className="text-primary font-mono font-medium tracking-[0.15em] uppercase text-xs mb-14">
               The Founder
             </h2>
             <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -152,7 +152,7 @@ export function About() {
         {/* Ric Richardson profile */}
         <FadeIn>
           <div className="border-t border-white/5 pt-20">
-            <h2 className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-14">
+            <h2 className="text-primary font-mono font-medium tracking-[0.15em] uppercase text-xs mb-14">
               The Inventor
             </h2>
             <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">

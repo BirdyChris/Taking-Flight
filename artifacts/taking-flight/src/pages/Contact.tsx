@@ -36,7 +36,7 @@ export default function Contact() {
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
           <FadeIn>
-            <p className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-4">
+            <p className="text-primary font-mono font-medium tracking-[0.15em] uppercase text-xs mb-4">
               Get in Touch
             </p>
             <h1 className="font-display text-6xl lg:text-8xl font-medium text-foreground tracking-tight">

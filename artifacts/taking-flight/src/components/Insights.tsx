@@ -26,7 +26,7 @@ export function Insights() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 lg:mb-16 gap-6">
           <FadeIn>
-            <h2 className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-4">
+            <h2 className="text-primary font-mono font-medium tracking-[0.15em] uppercase text-xs mb-4">
               Insights
             </h2>
             <h3 className="font-display text-6xl lg:text-8xl font-medium text-foreground leading-[1.05]">

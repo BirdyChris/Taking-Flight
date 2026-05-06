@@ -55,7 +55,7 @@ export function Ventures() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <FadeIn className="mb-16 lg:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <h2 className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-4">
+            <h2 className="text-primary font-mono font-medium tracking-[0.15em] uppercase text-xs mb-4">
               Active Ventures
             </h2>
             <h3 className="font-display text-6xl lg:text-8xl font-medium text-foreground leading-[1.05]">

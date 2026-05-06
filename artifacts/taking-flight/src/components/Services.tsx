@@ -46,7 +46,7 @@ export function Services() {
       <img src={`${import.meta.env.BASE_URL}images/hero-bg.png`} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-[0.07] mix-blend-screen pointer-events-none select-none" />
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <FadeIn className="text-center max-w-3xl mx-auto mb-16 lg:mb-24">
-          <h2 className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-4">
+          <h2 className="text-primary font-mono font-medium tracking-[0.15em] uppercase text-xs mb-4">
             Our Services
           </h2>
           <h3 className="font-display text-6xl lg:text-8xl font-medium text-foreground leading-[1.05] mb-6">
