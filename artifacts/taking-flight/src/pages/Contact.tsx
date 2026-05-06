@@ -24,7 +24,7 @@ export default function Contact() {
       <Navbar />
 
       {/* Page Hero */}
-      <section className="relative pt-48 pb-28 overflow-hidden">
+      <section className="relative pt-32 lg:pt-48 pb-16 lg:pb-28 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
             src={largeLogo}

@@ -19,7 +19,7 @@ export function FadeIn({
 }: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
   const controls = useAnimation();
-  const isInView = useInView(ref, { once: true, amount: 0 });
+  const isInView = useInView(ref, { once: true, amount: 0, margin: "0px 0px 80px 0px" });
 
   const directions = {
     up: { y: 30, x: 0 },
