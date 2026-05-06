@@ -21,8 +21,8 @@ const VENTURES = [
     description:
       "AI-assisted patent drafting and intellectual property management. Purpose-built to help inventors protect their ideas faster, more thoroughly, and at a fraction of traditional legal costs.",
     detail: "Built on Replit · Launching soon",
-    href: null,
-    linkLabel: "Coming Soon",
+    href: "https://patent-machine.replit.app/",
+    linkLabel: "patent-machine.replit.app",
   },
   {
     name: "Protected Payment",
@@ -32,8 +32,8 @@ const VENTURES = [
     description:
       "Secure payment infrastructure that shields merchants and customers from fraud, chargebacks, and unauthorised transactions — across digital and physical payment environments.",
     detail: "Built on Replit · Launching soon",
-    href: null,
-    linkLabel: "Coming Soon",
+    href: "https://protected-payment.replit.app/",
+    linkLabel: "protected-payment.replit.app",
   },
   {
     name: "ThoroughProof",
