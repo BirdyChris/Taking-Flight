@@ -1,11 +1,17 @@
+import logoImg from "@assets/TF_Website_header_footer_image_1778033942968.png";
+
 export function Footer() {
   return (
     <footer className="bg-[#050505] border-t border-white/5 pt-20 pb-10">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 lg:gap-8 mb-16">
           <div className="md:col-span-2">
-            <a href="#" className="font-mono font-semibold text-xl tracking-widest text-foreground mb-6 block">
-              Taking Flight
+            <a href="#" className="inline-block mb-6">
+              <img
+                src={logoImg}
+                alt="Taking Flight"
+                className="h-12 w-auto mix-blend-screen"
+              />
             </a>
             <p className="text-muted-foreground max-w-sm leading-relaxed text-sm">
               Boutique founder advisory studio providing strategic clarity and hands-on support for ventures scaling what's next.

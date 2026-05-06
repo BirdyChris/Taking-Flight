@@ -1,5 +1,6 @@
 import { FadeIn } from "./FadeIn";
 import { ArrowRight } from "lucide-react";
+import largeLogo from "@assets/TF_Website_Large_Logo_1778033942979.png";
 
 export function Hero() {
   return (
@@ -12,8 +13,15 @@ export function Hero() {
           className="w-full h-full object-cover opacity-60 mix-blend-screen"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/80 to-background"></div>
-        {/* Faint gold glow top right */}
+        {/* Faint glow top right */}
         <div className="absolute -top-[30%] -right-[10%] w-[70%] h-[70%] rounded-full bg-primary/10 blur-[120px] pointer-events-none"></div>
+        {/* Large bird mark — right side */}
+        <img
+          src={largeLogo}
+          alt=""
+          aria-hidden="true"
+          className="absolute right-[-6%] top-[50%] -translate-y-1/2 w-[52%] max-w-[680px] opacity-20 mix-blend-screen pointer-events-none select-none"
+        />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full flex flex-col items-center text-center">

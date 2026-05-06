@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import logoImg from "@assets/TF_Website_header_footer_image_1778033942968.png";
 
 const NAV_LINKS = [
   { name: "About", href: "#about" },
@@ -32,10 +33,12 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2 group z-50">
-          <span className="font-mono font-semibold text-lg tracking-wider text-foreground group-hover:text-primary transition-colors">
-            Taking Flight
-          </span>
+        <a href="#" className="flex items-center z-50">
+          <img
+            src={logoImg}
+            alt="Taking Flight"
+            className="h-10 w-auto mix-blend-screen"
+          />
         </a>
 
         {/* Desktop Nav */}
