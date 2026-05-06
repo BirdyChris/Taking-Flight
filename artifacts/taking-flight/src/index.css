@@ -103,4 +103,18 @@
   .text-gradient-neon {
     @apply bg-gradient-to-br from-[#FFE87A] via-[#FFBF00] to-[#CC8800] bg-clip-text text-transparent;
   }
+
+  .marquee-track {
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
 }
