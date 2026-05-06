@@ -32,7 +32,7 @@ export function Footer() {
           <div>
             <h4 className="text-foreground font-medium mb-6">Contact</h4>
             <ul className="flex flex-col gap-4 text-sm text-muted-foreground">
-              <li><a href="mailto:chris@takingflight.com.au" className="hover:text-primary transition-colors">chris@takingflight.com.au</a></li>
+              <li><a href="mailto:hello@takingflight.com.au" className="hover:text-primary transition-colors">hello@takingflight.com.au</a></li>
               <li>Lennox Head NSW 2478<br/>Australia</li>
               <li className="mt-2">
                 <a

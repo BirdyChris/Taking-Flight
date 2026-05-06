@@ -16,7 +16,7 @@ export default function Contact() {
     e.preventDefault();
     const subject = encodeURIComponent(`Enquiry from ${form.firstName} ${form.lastName}`);
     const body = encodeURIComponent(`From: ${form.firstName} ${form.lastName}\nEmail: ${form.email}\n\n${form.message}`);
-    window.location.href = `mailto:chris@takingflight.com.au?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:hello@takingflight.com.au?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -79,10 +79,10 @@ export default function Contact() {
                     <Mail size={15} className="text-primary" />
                   </span>
                   <a
-                    href="mailto:chris@takingflight.com.au"
+                    href="mailto:hello@takingflight.com.au"
                     className="text-foreground/80 hover:text-primary transition-colors pt-1"
                   >
-                    chris@takingflight.com.au
+                    hello@takingflight.com.au
                   </a>
                 </div>
 
