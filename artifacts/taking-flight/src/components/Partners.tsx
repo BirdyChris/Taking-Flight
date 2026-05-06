@@ -38,16 +38,17 @@ export function Partners() {
         <div className="absolute left-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-r from-background to-transparent pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-l from-background to-transparent pointer-events-none" />
 
-        <div className="flex marquee-track gap-16 items-center">
+        <div className="flex marquee-track gap-6 items-center">
           {doubled.map((client, i) => (
             <div
               key={`${client.name}-${i}`}
-              className="flex-shrink-0 h-16 flex items-center justify-center px-6"
+              className="flex-shrink-0 flex items-center justify-center bg-white rounded-xl px-5 py-3 opacity-75 hover:opacity-100 transition-opacity duration-300"
+              style={{ minWidth: "160px", height: "80px" }}
             >
               <img
                 src={client.src}
                 alt={client.name}
-                className="h-14 w-auto max-w-[180px] object-contain grayscale brightness-150 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-500"
+                className="h-12 w-auto max-w-[140px] object-contain"
               />
             </div>
           ))}
