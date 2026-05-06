@@ -35,6 +35,17 @@ const VENTURES = [
     href: null,
     linkLabel: "Coming Soon",
   },
+  {
+    name: "ThoroughProof",
+    status: "In Development",
+    statusColor: "text-muted-foreground",
+    tag: "Web3 · Racing",
+    description:
+      "The immutable standard for wagering integrity. Every bet becomes a unique, credential-bound token with a complete lifecycle — issuance, validation, recording, settlement, and retirement — delivering uncompromising transparency for regulators, investors, and operators.",
+    detail: "Built on Replit · Pilot stage",
+    href: "https://thorough-proof.replit.app/",
+    linkLabel: "thorough-proof.replit.app",
+  },
 ];
 
 export function Ventures() {
@@ -55,7 +66,7 @@ export function Ventures() {
           </p>
         </FadeIn>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {VENTURES.map((v, i) => (
             <FadeIn key={v.name} delay={i * 0.1}>
               <div className="group relative flex flex-col h-full rounded-2xl border border-white/8 bg-card hover:border-primary/30 transition-all duration-300 overflow-hidden">
