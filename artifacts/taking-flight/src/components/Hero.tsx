@@ -15,12 +15,12 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/80 to-background"></div>
         {/* Faint glow top right */}
         <div className="absolute -top-[30%] -right-[10%] w-[70%] h-[70%] rounded-full bg-primary/10 blur-[120px] pointer-events-none"></div>
-        {/* Large bird mark — right side */}
+        {/* Large bird mark — centred, blended into background */}
         <img
           src={largeLogo}
           alt=""
           aria-hidden="true"
-          className="absolute right-[-6%] top-[50%] -translate-y-1/2 w-[52%] max-w-[680px] opacity-20 mix-blend-screen pointer-events-none select-none"
+          className="absolute left-1/2 -translate-x-1/2 top-[48%] -translate-y-1/2 w-[90%] max-w-[1100px] opacity-[0.32] mix-blend-screen pointer-events-none select-none"
         />
       </div>
 
