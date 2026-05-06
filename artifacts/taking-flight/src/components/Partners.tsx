@@ -8,7 +8,7 @@ const CLIENTS = [
   { name: "Electric Owl", src: "/images/client-electric-owl.png" },
   { name: "Green", src: "https://takingflight.com.au/wp-content/uploads/2024/08/green-logo-1.png" },
   { name: "ESS", src: "https://takingflight.com.au/wp-content/uploads/2024/08/energy-systems-services-ESS-logo-100-wt2-1.png" },
-  { name: "Ecoce", src: "https://takingflight.com.au/wp-content/uploads/2024/08/Ecoce-color.png" },
+  { name: "Ecoce", src: "/images/client-ecoce.png" },
   { name: "Liberate Style", src: "/images/client-liberate.png" },
   { name: "Boss Birdy", src: "/images/client-boss-birdy.png" },
   { name: "Blackbird", src: "/images/client-blackbird.png" },
