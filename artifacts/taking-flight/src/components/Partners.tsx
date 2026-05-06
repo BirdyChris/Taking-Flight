@@ -11,6 +11,8 @@ const CLIENTS = [
   { name: "Ecoce", src: "https://takingflight.com.au/wp-content/uploads/2024/08/Ecoce-color.png" },
   { name: "Liberate Style", src: "/images/client-liberate.png" },
   { name: "Boss Birdy", src: "/images/client-boss-birdy.png" },
+  { name: "Blackbird", src: "/images/client-blackbird.png" },
+  { name: "Drive + Deliver", src: "/images/client-drive-deliver.png" },
 ];
 
 export function Partners() {
