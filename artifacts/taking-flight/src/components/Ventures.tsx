@@ -46,7 +46,7 @@ export function Ventures() {
             <h2 className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-4">
               Active Ventures
             </h2>
-            <h3 className="font-display text-4xl lg:text-5xl font-medium text-foreground leading-[1.1]">
+            <h3 className="font-display text-5xl lg:text-6xl font-medium text-foreground leading-[1.1]">
               Ideas we're currently<br className="hidden sm:block" /> taking to market.
             </h3>
           </div>

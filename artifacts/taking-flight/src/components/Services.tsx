@@ -48,7 +48,7 @@ export function Services() {
           <h2 className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-4">
             Our Services
           </h2>
-          <h3 className="font-display text-4xl lg:text-5xl font-medium text-foreground leading-[1.1] mb-6">
+          <h3 className="font-display text-5xl lg:text-6xl font-medium text-foreground leading-[1.1] mb-6">
             Everything you need to gain altitude.
           </h3>
         </FadeIn>
