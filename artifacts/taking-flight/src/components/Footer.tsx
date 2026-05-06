@@ -21,11 +21,12 @@ export function Footer() {
           <div>
             <h4 className="text-foreground font-medium mb-6">Navigation</h4>
             <ul className="flex flex-col gap-4 text-sm text-muted-foreground">
-              <li><a href="#about" className="hover:text-primary transition-colors">About</a></li>
-              <li><a href="#ventures" className="hover:text-primary transition-colors">Ventures</a></li>
-              <li><a href="#services" className="hover:text-primary transition-colors">Services</a></li>
-              <li><a href="#process" className="hover:text-primary transition-colors">Process</a></li>
-              <li><a href="#insights" className="hover:text-primary transition-colors">Insights</a></li>
+              <li><a href="/#about" className="hover:text-primary transition-colors">About</a></li>
+              <li><a href="/#ventures" className="hover:text-primary transition-colors">Ventures</a></li>
+              <li><a href="/#services" className="hover:text-primary transition-colors">Services</a></li>
+              <li><a href="/#process" className="hover:text-primary transition-colors">Process</a></li>
+              <li><a href="/#insights" className="hover:text-primary transition-colors">Insights</a></li>
+              <li><a href="/contact" className="hover:text-primary transition-colors">Contact</a></li>
             </ul>
           </div>
           
