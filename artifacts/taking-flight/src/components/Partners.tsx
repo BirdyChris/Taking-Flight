@@ -4,7 +4,7 @@ const CLIENTS = [
   { name: "StartInno", src: "/images/client-start.png" },
   { name: "Motion Films", src: "/images/client-mf.png", large: true },
   { name: "Sense DMC", src: "/images/client-sense-dmc.jpg" },
-  { name: "Tiger Wolf", src: "/images/client-tiger-wolf.png" },
+  { name: "Tiger Wolf", src: "/images/client-tiger-wolf.png", large: true },
   { name: "Electric Owl", src: "/images/client-electric-owl.png" },
   { name: "Green Building Centre", src: "/images/client-green.png" },
   { name: "ESS", src: "/images/client-ess.png" },
