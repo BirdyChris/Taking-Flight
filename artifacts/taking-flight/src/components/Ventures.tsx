@@ -9,7 +9,7 @@ const VENTURES = [
     tag: "Hardware · AI",
     description:
       "Give AI complete control of any Mac. A compact hardware device that bridges two Macs — enabling full login, system settings, CLI access, and software installation with no software required on the target machine.",
-    detail: "Patent pending · Distributed by Taking Flight",
+    detail: "Patent filed · Distributed by Taking Flight",
     href: "https://www.sidecardot.com",
     linkLabel: "sidecardot.com",
   },
