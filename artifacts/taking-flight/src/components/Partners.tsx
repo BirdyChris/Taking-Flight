@@ -10,9 +10,9 @@ const CLIENTS = [
   { name: "ESS", src: "/images/client-ess.png" },
   { name: "Ecoce", src: "/images/client-ecoce.png", large: true },
   { name: "Liberate Style", src: "/images/client-liberate.png" },
-  { name: "Boss Birdy", src: "/images/client-boss-birdy.jpg", large: true },
+  { name: "Boss Birdy", src: "/images/client-boss-birdy.jpg", xl: true },
   { name: "Blackbird", src: "/images/client-blackbird.jpg" },
-  { name: "Drive + Deliver", src: "/images/client-drive-deliver.jpg", large: true },
+  { name: "Drive + Deliver", src: "/images/client-drive-deliver.jpg", xl: true },
   { name: "Drop Bird", src: "/images/client-dropbird.jpg" },
   { name: "Mountain Air Projects", src: "/images/client-mountain-air.jpg", large: true },
   { name: "Jali", src: "/images/client-jali.jpg" },
@@ -48,7 +48,7 @@ export function Partners() {
               <img
                 src={client.src}
                 alt={client.name}
-                className={`w-auto object-contain ${client.large ? "h-16 max-w-[155px]" : "h-12 max-w-[140px]"}`}
+                className={`w-auto object-contain ${client.xl ? "h-20 max-w-[170px]" : client.large ? "h-16 max-w-[155px]" : "h-12 max-w-[140px]"}`}
               />
             </div>
           ))}
