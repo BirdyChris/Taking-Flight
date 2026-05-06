@@ -28,8 +28,8 @@ export default function Home() {
         <Hero />
         <About />
         <Ventures />
-        <Services />
         <Partners />
+        <Services />
         <Process />
         <Insights />
         <Cta />
