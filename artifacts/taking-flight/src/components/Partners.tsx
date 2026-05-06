@@ -14,7 +14,7 @@ const CLIENTS = [
   { name: "Blackbird", src: "/images/client-blackbird.jpg" },
   { name: "Drive + Deliver", src: "/images/client-drive-deliver.jpg", large: true },
   { name: "Drop Bird", src: "/images/client-dropbird.jpg" },
-  { name: "Mountain Air Projects", src: "/images/client-mountain-air.jpg" },
+  { name: "Mountain Air Projects", src: "/images/client-mountain-air.jpg", large: true },
   { name: "Jali", src: "/images/client-jali.jpg" },
 ];
 
