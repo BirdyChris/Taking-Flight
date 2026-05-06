@@ -20,6 +20,15 @@ const QUALITIES = [
   },
 ];
 
+const CHRIS_CREDENTIALS = [
+  "Founder — Taking Flight (est. 2013)",
+  "Start-up & GTM Advisory",
+  "Web3 & Blockchain",
+  "Capital Raising",
+  "Innovation & Sustainability",
+  "Northern Rivers, NSW",
+];
+
 const RIC_CREDENTIALS = [
   "Inventor of Software Activation",
   "$530m jury verdict vs. Microsoft",
@@ -68,6 +77,74 @@ export function About() {
             </div>
           </div>
         </div>
+
+        {/* Chris Bird profile */}
+        <FadeIn>
+          <div className="border-t border-white/5 pt-20 mb-20 lg:mb-28">
+            <h2 className="text-primary font-mono font-medium tracking-widest uppercase text-xs mb-14">
+              The Founder
+            </h2>
+            <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+              {/* Bio — left */}
+              <div className="lg:col-span-8 lg:order-1 order-2">
+                <h3 className="font-display text-5xl lg:text-6xl font-medium text-foreground mb-2">
+                  Chris Bird
+                </h3>
+                <p className="text-primary font-mono text-xs tracking-widest uppercase mb-8">
+                  Founder & Managing Director · Northern Rivers, NSW
+                </p>
+
+                <div className="space-y-4 text-muted-foreground leading-relaxed mb-10">
+                  <p>
+                    Chris founded Taking Flight in 2013 with a simple belief: great ideas need the right people behind them. Based in the Northern Rivers of NSW, he brings a blend of strategic advisory, go-to-market thinking, and hands-on project management to every venture he touches.
+                  </p>
+                  <p>
+                    A passionate advocate for start-ups, entrepreneurship, and sustainable innovation, Chris works at the intersection of technology and business — helping inventors and founders navigate the complex journey from concept to market. He is currently working alongside Australian inventor Ric Richardson, curating and commercialising a portfolio of breakthrough innovations.
+                  </p>
+                  <p>
+                    One of the early Web3 converts, Chris is dedicated to supporting projects that create positive impact on the economy, the environment, and society — built on a triple bottom line approach: <span className="text-foreground font-medium">People, Planet, Profit.</span>
+                  </p>
+                </div>
+
+                {/* Credential tags */}
+                <div className="flex flex-wrap gap-2 mb-8">
+                  {CHRIS_CREDENTIALS.map((cred) => (
+                    <span
+                      key={cred}
+                      className="px-3 py-1.5 rounded-full text-xs font-mono bg-white/5 border border-white/8 text-muted-foreground"
+                    >
+                      {cred}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href="https://www.linkedin.com/in/birdychris/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
+                >
+                  View LinkedIn
+                  <ExternalLink size={14} className="opacity-60" />
+                </a>
+              </div>
+
+              {/* Photo — right */}
+              <div className="lg:col-span-4 lg:order-2 order-1">
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-card border border-white/8">
+                  <img
+                    src="https://takingflight.com.au/wp-content/uploads/2023/05/LinkedIn-Profile-pic.jpg"
+                    alt="Chris Bird"
+                    className="w-full h-full object-cover object-top grayscale opacity-90"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </FadeIn>
 
         {/* Ric Richardson profile */}
         <FadeIn>
