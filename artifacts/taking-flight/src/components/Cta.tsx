@@ -10,7 +10,7 @@ export function Cta() {
       <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10">
         <FadeIn>
           <h2 className="font-display text-5xl lg:text-7xl font-medium text-foreground mb-8 tracking-tight">
-            Ready to give your idea <span className="italic text-gradient-neon">wings?</span>
+            Ready to give your idea <span className="italic text-gradient-neon pr-[0.15em]">wings?</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-12 text-balance leading-relaxed">
             Whether you're at day one or navigating your next growth stage — we'd love to talk.

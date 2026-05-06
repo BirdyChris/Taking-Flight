@@ -29,7 +29,7 @@ export function Hero() {
         <FadeIn delay={0.2}>
           <h1 className="font-display text-5xl sm:text-7xl lg:text-[6rem] leading-[1.05] tracking-tight font-medium text-foreground max-w-5xl mx-auto mb-6">
             Big ideas, <br />
-            <span className="italic text-gradient-neon">given wings.</span>
+            <span className="italic text-gradient-neon pr-[0.15em]">given wings.</span>
           </h1>
         </FadeIn>
 
