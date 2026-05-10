@@ -14,6 +14,17 @@ const VENTURES = [
     linkLabel: "sidecardot.com",
   },
   {
+    name: "FaceIQ",
+    status: "Live",
+    statusColor: "text-primary",
+    tag: "AI · Biometrics",
+    description:
+      "Intelligent facial recognition and identity verification technology. FaceIQ delivers fast, accurate, and privacy-conscious biometric solutions for businesses requiring secure, seamless identity authentication.",
+    detail: "Live product",
+    href: "https://faceiq.com.au/",
+    linkLabel: "faceiq.com.au",
+  },
+  {
     name: "Patent Machine",
     status: "In Development",
     statusColor: "text-muted-foreground",
@@ -45,17 +56,6 @@ const VENTURES = [
     detail: "Built on Replit · Pilot stage",
     href: "https://thorough-proof.replit.app/",
     linkLabel: "thorough-proof.replit.app",
-  },
-  {
-    name: "FaceIQ",
-    status: "Live",
-    statusColor: "text-primary",
-    tag: "AI · Biometrics",
-    description:
-      "Intelligent facial recognition and identity verification technology. FaceIQ delivers fast, accurate, and privacy-conscious biometric solutions for businesses requiring secure, seamless identity authentication.",
-    detail: "Live product",
-    href: "https://faceiq.com.au/",
-    linkLabel: "faceiq.com.au",
   },
 ];
 
