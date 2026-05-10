@@ -59,7 +59,7 @@ export function Navbar() {
             href="/contact"
             className="px-5 py-2.5 rounded-full text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all duration-300"
           >
-            Book a free discovery call
+            Book a Discovery Call
           </a>
         </nav>
 
@@ -96,7 +96,7 @@ export function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="mt-4 px-8 py-4 rounded-full text-lg font-semibold bg-primary text-primary-foreground"
               >
-                Book a free discovery call
+                Book a Discovery Call
               </a>
             </motion.div>
           )}

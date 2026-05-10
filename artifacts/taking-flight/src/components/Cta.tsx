@@ -20,7 +20,7 @@ export function Cta() {
             href="/contact"
             className="inline-flex items-center gap-2 px-10 py-4 rounded-full font-semibold bg-primary text-primary-foreground hover:bg-primary/90 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 shadow-[0_0_30px_rgba(255,191,0,0.25)] text-lg"
           >
-            Book a free discovery call
+            Book a Discovery Call
             <ArrowRight size={18} />
           </a>
         </FadeIn>
