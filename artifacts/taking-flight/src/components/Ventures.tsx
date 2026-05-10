@@ -46,6 +46,17 @@ const VENTURES = [
     href: "https://thorough-proof.replit.app/",
     linkLabel: "thorough-proof.replit.app",
   },
+  {
+    name: "FaceIQ",
+    status: "Live",
+    statusColor: "text-primary",
+    tag: "AI · Biometrics",
+    description:
+      "Intelligent facial recognition and identity verification technology. FaceIQ delivers fast, accurate, and privacy-conscious biometric solutions for businesses requiring secure, seamless identity authentication.",
+    detail: "Live product",
+    href: "https://faceiq.com.au/",
+    linkLabel: "faceiq.com.au",
+  },
 ];
 
 export function Ventures() {
@@ -67,7 +78,7 @@ export function Ventures() {
           </p>
         </FadeIn>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {VENTURES.map((v, i) => (
             <FadeIn key={v.name} delay={i * 0.1}>
               <div className="group relative flex flex-col h-full rounded-2xl border border-white/8 bg-card hover:border-primary/30 transition-all duration-300 overflow-hidden">
