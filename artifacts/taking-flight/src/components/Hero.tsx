@@ -14,10 +14,15 @@ export function Hero() {
           className="w-full h-full object-cover object-center opacity-80"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/65 to-background"></div>
-        {/* Radial overlay to suppress TM mark baked into the logo image */}
+        {/* Radial overlay to suppress TM mark baked into the logo image — desktop */}
         <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 20% 12% at 66% 33%, hsl(0,0%,3%) 0%, transparent 100%)" }}
+          className="absolute inset-0 pointer-events-none hidden sm:block"
+          style={{ background: "radial-gradient(ellipse 22% 14% at 66% 33%, hsl(0,0%,3%) 0%, transparent 100%)" }}
+        />
+        {/* Mobile TM suppression — fade in from right to cover baked-in TM on narrow viewports */}
+        <div
+          className="absolute inset-0 pointer-events-none sm:hidden"
+          style={{ background: "linear-gradient(to left, hsl(0,0%,3%) 0%, hsl(0,0%,3%) 18%, transparent 45%)" }}
         />
         {/* Faint gold glow top right */}
         <div className="absolute -top-[30%] -right-[10%] w-[70%] h-[70%] rounded-full bg-primary/8 blur-[120px] pointer-events-none"></div>

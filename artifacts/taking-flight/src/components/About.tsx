@@ -95,8 +95,20 @@ export function About() {
             </h2>
             <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-              {/* Bio — left */}
-              <div className="lg:col-span-8 lg:order-1 order-2">
+              {/* Photo — left */}
+              <div className="lg:col-span-4">
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-card border border-white/8">
+                  <img
+                    src="https://takingflight.com.au/wp-content/uploads/2023/05/LinkedIn-Profile-pic.jpg"
+                    alt="Chris Bird"
+                    className="w-full h-full object-cover object-top grayscale opacity-90"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+                </div>
+              </div>
+
+              {/* Bio — right */}
+              <div className="lg:col-span-8">
                 <h3 className="font-display text-6xl lg:text-8xl font-medium text-foreground mb-2">
                   Chris Bird
                 </h3>
@@ -139,18 +151,6 @@ export function About() {
                   </svg>
                   LinkedIn
                 </a>
-              </div>
-
-              {/* Photo — right */}
-              <div className="lg:col-span-4 lg:order-2 order-1">
-                <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-card border border-white/8">
-                  <img
-                    src="https://takingflight.com.au/wp-content/uploads/2023/05/LinkedIn-Profile-pic.jpg"
-                    alt="Chris Bird"
-                    className="w-full h-full object-cover object-top grayscale opacity-90"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
-                </div>
               </div>
 
             </div>
