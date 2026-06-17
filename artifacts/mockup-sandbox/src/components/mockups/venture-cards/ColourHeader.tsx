@@ -8,8 +8,8 @@ const VENTURES = [
     description: "Prepares structured Australian-style provisional patent draft packages for attorney handoff.",
     detail: "Live product",
     linkLabel: "patent-machine.onrender.com",
-    brand: "#1C7A4A",
-    brandDark: "#0F4028",
+    brand: "#E8622A",
+    brandDark: "#7A2A0A",
   },
   {
     name: "GridCortex",
