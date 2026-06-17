@@ -3,37 +3,37 @@ import { ArrowUpRight, Circle } from "lucide-react";
 
 const VENTURES = [
   {
-    name: "Sidecar Dot",
-    status: "Live",
-    statusColor: "text-primary",
-    tag: "Hardware · AI",
-    description:
-      "Give AI complete control of any Mac. A compact hardware device that bridges two Macs — enabling full login, system settings, CLI access, and software installation with no software required on the target machine.",
-    detail: "Patent filed · Distributed by Taking Flight",
-    href: "https://www.sidecardot.com",
-    linkLabel: "sidecardot.com",
-  },
-  {
-    name: "FaceIQ",
-    status: "Live",
-    statusColor: "text-primary",
-    tag: "AI · Biometrics",
-    description:
-      "Intelligent facial recognition and identity verification technology. FaceIQ delivers fast, accurate, and privacy-conscious biometric solutions for businesses requiring secure, seamless identity authentication.",
-    detail: "Live product",
-    href: "https://faceiq.com.au/",
-    linkLabel: "faceiq.com.au",
-  },
-  {
     name: "Patent Machine",
-    status: "In Development",
-    statusColor: "text-muted-foreground",
+    status: "Active",
+    statusColor: "text-primary",
     tag: "AI · IP",
     description:
-      "AI-assisted patent drafting and intellectual property management. Purpose-built to help inventors protect their ideas faster, more thoroughly, and at a fraction of traditional legal costs.",
-    detail: "Built on Replit · Launching soon",
-    href: "https://patent-machine.replit.app/",
-    linkLabel: "patent-machine.replit.app",
+      "Prepares structured Australian-style provisional patent draft packages for attorney handoff. Patent Machine helps inventors move from idea to protected IP faster, more thoroughly, and at a fraction of traditional legal costs.",
+    detail: "Live product",
+    href: "https://patent-machine.onrender.com",
+    linkLabel: "patent-machine.onrender.com",
+  },
+  {
+    name: "GridCortex",
+    status: "Active",
+    statusColor: "text-primary",
+    tag: "AI · Energy",
+    description:
+      "AI-enabled intelligence for distributed energy infrastructure. GridCortex delivers smart monitoring, optimisation, and decision support for modern energy networks — built for the demands of a decentralised grid.",
+    detail: "Live product",
+    href: "https://gridcortex.tech/",
+    linkLabel: "gridcortex.tech",
+  },
+  {
+    name: "Privileged AI",
+    status: "In Development",
+    statusColor: "text-muted-foreground",
+    tag: "AI · Enterprise",
+    description:
+      "Secure, governed AI access for enterprises and high-trust environments. Privileged AI ensures that sensitive workflows get the benefits of modern AI without sacrificing control, compliance, or confidentiality.",
+    detail: "In development",
+    href: "https://privileged-ai.onrender.com",
+    linkLabel: "privileged-ai.onrender.com",
   },
   {
     name: "Protected Payment",
@@ -42,9 +42,20 @@ const VENTURES = [
     tag: "Fintech · Security",
     description:
       "Secure payment infrastructure that shields merchants and customers from fraud, chargebacks, and unauthorised transactions — across digital and physical payment environments.",
-    detail: "Built on Replit · Launching soon",
+    detail: "In development",
     href: "https://protected-payment.replit.app/",
     linkLabel: "protected-payment.replit.app",
+  },
+  {
+    name: "TripWyre",
+    status: "In Development",
+    statusColor: "text-muted-foreground",
+    tag: "Security · SaaS",
+    description:
+      "Behaviour-based monitoring for Google Drive. TripWyre watches file access patterns, flags unusual activity, and alerts you before data is exposed — without ever scanning the contents of your files.",
+    detail: "Beta · Invite only",
+    href: "https://tripwyre.onrender.com",
+    linkLabel: "tripwyre.onrender.com",
   },
   {
     name: "ThoroughProof",
@@ -53,7 +64,7 @@ const VENTURES = [
     tag: "Web3 · Racing",
     description:
       "The immutable standard for wagering integrity. Every bet becomes a unique, credential-bound token with a complete lifecycle — issuance, validation, recording, settlement, and retirement — delivering uncompromising transparency for regulators, investors, and operators.",
-    detail: "Built on Replit · Pilot stage",
+    detail: "Pilot stage",
     href: "https://thorough-proof.replit.app/",
     linkLabel: "thorough-proof.replit.app",
   },
