@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/Home";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/not-found";
+import { BackToTop } from "@/components/BackToTop";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ function App() {
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Router />
         </WouterRouter>
+        <BackToTop />
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>
