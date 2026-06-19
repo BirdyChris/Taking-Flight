@@ -36,15 +36,15 @@ const VENTURES = [
     linkLabel: "privileged-ai.onrender.com",
   },
   {
-    name: "Protected Payment",
+    name: "CryptoChargeback",
     status: "In Development",
     statusColor: "text-muted-foreground",
-    tag: "Fintech · Security",
+    tag: "Web3 · Fintech",
     description:
-      "Secure payment infrastructure that shields merchants and customers from fraud, chargebacks, and unauthorised transactions — across digital and physical payment environments.",
-    detail: "In development",
-    href: "https://protected-payment.replit.app/",
-    linkLabel: "protected-payment.replit.app",
+      "Dispute, recovery, and buyer-protection workflows for crypto merchants, exchanges, and wallets. CryptoChargeback brings structured chargeback infrastructure to on-chain commerce.",
+    detail: "Pilot stage",
+    href: "https://crypto-chargeback.replit.app/",
+    linkLabel: "crypto-chargeback.replit.app",
   },
   {
     name: "TripWyre",
