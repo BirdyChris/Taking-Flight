@@ -179,7 +179,7 @@ export function About() {
               <div className="lg:col-span-4">
                 <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-card border border-white/8">
                   <img
-                    src="https://takingflight.com.au/wp-content/uploads/2024/07/Ricleaning-e1721731134552.jpeg"
+                    src={`${import.meta.env.BASE_URL}images/ric-richardson-profile.png`}
                     alt="Ric Richardson"
                     className="w-full h-full object-cover object-top grayscale opacity-90"
                   />
