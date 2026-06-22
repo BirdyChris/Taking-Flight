@@ -53,12 +53,12 @@ const LICENSING = [
     name: "WaterMint",
     status: "In Development",
     statusColor: "text-muted-foreground",
-    tag: "CleanTech · IP",
+    tag: "Water Rights · IP",
     description:
-      "Placeholder — details coming soon.",
-    detail: "In development",
-    href: "",
-    linkLabel: "",
+      "Credential-bound infrastructure for water rights. WaterMint turns water entitlements, allocations, transfers, and usage events into verifiable lifecycle records for authorities, irrigators, market operators, and regulators.",
+    detail: "Patent-pending · Licensing stage",
+    href: "https://water-mint.replit.app",
+    linkLabel: "water-mint.replit.app",
   },
   {
     name: "ThoroughProof",
