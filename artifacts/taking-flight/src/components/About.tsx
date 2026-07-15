@@ -38,7 +38,6 @@ const RIC_CREDENTIALS = [
   "NSW Govt advisor, Digital Identity",
 ];
 
-/* TODO: restore when James Harvey section is re-added
 const JAMES_CREDENTIALS = [
   "Operations & Execution",
   "Business Development",
@@ -46,7 +45,6 @@ const JAMES_CREDENTIALS = [
   "Project Delivery",
   "Northern Rivers, NSW",
 ];
-*/
 
 export function About() {
   return (
@@ -159,12 +157,73 @@ export function About() {
           </div>
         </FadeIn>
 
+        {/* James Harvey profile — hidden until ready to join; full content preserved below */}
         {/*
-          TODO: James Harvey ("The Operator") profile — temporarily hidden.
-          Restore this section when ready. Full bio, photo, credentials, and
-          LinkedIn link were here. Photo: /public/images/james-harvey.jpeg.
-          LinkedIn: https://www.linkedin.com/in/james-harvey-1b06bb28/
-          Credential tags sourced from JAMES_CREDENTIALS constant (also commented out below).
+        <FadeIn>
+          <div className="border-t border-white/5 pt-20 mb-20 lg:mb-28">
+            <h2 className="text-primary font-mono font-medium tracking-[0.15em] uppercase text-xs mb-14">
+              The Operator
+            </h2>
+            <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+              <div className="lg:col-span-4">
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-card border border-white/8">
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/james-harvey.jpeg`}
+                    alt="James Harvey"
+                    className="w-full h-full object-cover object-top grayscale opacity-90"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+                </div>
+              </div>
+
+              <div className="lg:col-span-8">
+                <h3 className="font-display text-6xl lg:text-8xl font-medium text-foreground mb-2">
+                  James Harvey
+                </h3>
+                <p className="text-primary font-mono text-xs tracking-widest uppercase mb-8">
+                  The Operator · Northern Rivers, NSW
+                </p>
+
+                <div className="space-y-4 text-muted-foreground leading-relaxed mb-10">
+                  <p>
+                    James is the operational backbone of Taking Flight — the person who turns strategy into execution. With a sharp commercial instinct and a track record of getting things done, he bridges the gap between big-picture vision and the day-to-day reality of building businesses.
+                  </p>
+                  <p>
+                    He brings deep experience in business development, partnership strategy, and project delivery — ensuring that the ventures and founders Taking Flight works with have the operational rigour required to move fast and grow sustainably.
+                  </p>
+                  <p>
+                    Grounded in the Northern Rivers and connected across industry, James is the steady hand that keeps every engagement on track and on target.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2 mb-8">
+                  {JAMES_CREDENTIALS.map((cred) => (
+                    <span
+                      key={cred}
+                      className="px-3 py-1.5 rounded-full text-xs font-mono bg-white/5 border border-white/8 text-muted-foreground"
+                    >
+                      {cred}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href="https://www.linkedin.com/in/james-harvey-1b06bb28/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="opacity-60">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                  </svg>
+                  LinkedIn
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </FadeIn>
         */}
 
         {/* Ric Richardson profile */}

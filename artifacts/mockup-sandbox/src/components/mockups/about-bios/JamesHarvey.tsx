@@ -86,7 +86,13 @@ export function JamesHarvey() {
 
               <div style={{ color: "rgba(255,255,255,0.5)", lineHeight: 1.7, marginBottom: 32, fontSize: 16 }}>
                 <p style={{ marginBottom: 16 }}>
-                  ✏️ <em style={{ color: "rgba(255,191,0,0.6)" }}>[Bio text goes here — add James's background, role at Taking Flight, and what he brings to the studio.]</em>
+                  James is the operational backbone of Taking Flight — the person who turns strategy into execution. With a sharp commercial instinct and a track record of getting things done, he bridges the gap between big-picture vision and the day-to-day reality of building businesses.
+                </p>
+                <p style={{ marginBottom: 16 }}>
+                  He brings deep experience in business development, partnership strategy, and project delivery — ensuring that the ventures and founders Taking Flight works with have the operational rigour required to move fast and grow sustainably.
+                </p>
+                <p>
+                  Grounded in the Northern Rivers and connected across industry, James is the steady hand that keeps every engagement on track and on target.
                 </p>
               </div>
 
