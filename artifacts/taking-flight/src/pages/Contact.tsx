@@ -5,18 +5,38 @@ import { FadeIn } from "@/components/FadeIn";
 import { MapPin, Mail, Clock } from "lucide-react";
 import largeLogo from "@assets/TF_Website_Large_Logo_1778033942979.png";
 
+const FORMSPREE_ENDPOINT = "PASTE_YOUR_FORMSPREE_ENDPOINT_HERE";
+
 export default function Contact() {
   const [form, setForm] = useState({ firstName: "", lastName: "", email: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Enquiry from ${form.firstName} ${form.lastName}`);
-    const body = encodeURIComponent(`From: ${form.firstName} ${form.lastName}\nEmail: ${form.email}\n\n${form.message}`);
-    window.location.href = `mailto:hello@takingflight.com.au?subject=${subject}&body=${body}`;
+    setStatus("submitting");
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: `${form.firstName} ${form.lastName}`,
+          email: form.email,
+          message: form.message,
+        }),
+      });
+      if (res.ok) {
+        setStatus("success");
+        setForm({ firstName: "", lastName: "", email: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -146,10 +166,25 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="px-10 py-4 rounded-full font-semibold bg-primary text-primary-foreground hover:bg-primary/90 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 shadow-[0_0_30px_rgba(255,191,0,0.25)]"
+                  disabled={status === "submitting" || status === "success"}
+                  className="px-10 py-4 rounded-full font-semibold bg-primary text-primary-foreground hover:bg-primary/90 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 shadow-[0_0_30px_rgba(255,191,0,0.25)] disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0"
                 >
-                  Submit
+                  {status === "submitting" ? "Sending…" : "Submit"}
                 </button>
+
+                {status === "success" && (
+                  <p className="text-sm font-medium text-green-400 mt-2">
+                    ✓ Message sent — we'll be in touch soon.
+                  </p>
+                )}
+                {status === "error" && (
+                  <p className="text-sm font-medium text-red-400 mt-2">
+                    Something went wrong. Please try emailing us directly at{" "}
+                    <a href="mailto:hello@takingflight.com.au" className="underline">
+                      hello@takingflight.com.au
+                    </a>
+                  </p>
+                )}
               </form>
             </FadeIn>
 
