@@ -5,7 +5,7 @@ import { FadeIn } from "@/components/FadeIn";
 import { MapPin, Mail, Clock } from "lucide-react";
 import largeLogo from "@assets/TF_Website_Large_Logo_1778033942979.png";
 
-const FORMSPREE_ENDPOINT = "PASTE_YOUR_FORMSPREE_ENDPOINT_HERE";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mlgqbova";
 
 export default function Contact() {
   const [form, setForm] = useState({ firstName: "", lastName: "", email: "", message: "", _honeypot: "" });
