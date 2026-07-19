@@ -8,7 +8,7 @@ import largeLogo from "@assets/TF_Website_Large_Logo_1778033942979.png";
 const FORMSPREE_ENDPOINT = "PASTE_YOUR_FORMSPREE_ENDPOINT_HERE";
 
 export default function Contact() {
-  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", message: "" });
+  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", message: "", _honeypot: "" });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -17,6 +17,7 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (form._honeypot) return;
     setStatus("submitting");
     try {
       const res = await fetch(FORMSPREE_ENDPOINT, {
@@ -30,7 +31,7 @@ export default function Contact() {
       });
       if (res.ok) {
         setStatus("success");
-        setForm({ firstName: "", lastName: "", email: "", message: "" });
+        setForm({ firstName: "", lastName: "", email: "", message: "", _honeypot: "" });
       } else {
         setStatus("error");
       }
@@ -98,12 +99,7 @@ export default function Contact() {
                   <span className="mt-0.5 shrink-0 w-8 h-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center">
                     <Mail size={15} className="text-primary" />
                   </span>
-                  <a
-                    href="mailto:hello@takingflight.com.au"
-                    className="text-foreground/80 hover:text-primary transition-colors pt-1"
-                  >
-                    hello@takingflight.com.au
-                  </a>
+                  <span className="text-foreground/80 pt-1">Use the form to get in touch</span>
                 </div>
 
                 <div className="flex items-start gap-4">
@@ -125,6 +121,8 @@ export default function Contact() {
                 Message Us
               </h2>
               <form onSubmit={handleSubmit} className="space-y-5">
+                {/* Honeypot — hidden from humans, traps bots */}
+                <input name="_honeypot" value={form._honeypot} onChange={handleChange} style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
                 <div className="grid grid-cols-2 gap-4">
                   <input
                     name="firstName"
@@ -179,10 +177,7 @@ export default function Contact() {
                 )}
                 {status === "error" && (
                   <p className="text-sm font-medium text-red-400 mt-2">
-                    Something went wrong. Please try emailing us directly at{" "}
-                    <a href="mailto:hello@takingflight.com.au" className="underline">
-                      hello@takingflight.com.au
-                    </a>
+                    Something went wrong. Please try again or reach out to us directly via LinkedIn.
                   </p>
                 )}
               </form>
