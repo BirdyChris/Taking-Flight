@@ -29,17 +29,13 @@ export default function Contact() {
           message: form.message,
         }),
       });
-      console.log("Formspree response status:", res.status, "ok:", res.ok);
       if (res.ok) {
         setStatus("success");
         setForm({ firstName: "", lastName: "", email: "", message: "", _honeypot: "" });
       } else {
-        const body = await res.text();
-        console.log("Formspree error body:", body);
         setStatus("error");
       }
-    } catch (err) {
-      console.error("Formspree fetch error:", err);
+    } catch {
       setStatus("error");
     }
   };
