@@ -2,13 +2,13 @@ import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-export default function IntakeActions({ showVentures = false }) {
+export default function IntakeActions({ showVentures = false, compact = false }) {
     return (
         <div className="intake-actions">
-            <p className="intake-prompt">
+            {!compact && <p className="intake-prompt">
                 Talk it through with Little Bird or complete the Q&amp;A in your own time.
                 Keep a copy of your brief and ask Chris for a quote.
-            </p>
+            </p>}
             <div className="intake-buttons">
                 <button type="button" data-tf-chat aria-haspopup="dialog" className="intake-chat">
                     Talk it through <ArrowUpRight size={17} aria-hidden="true" />

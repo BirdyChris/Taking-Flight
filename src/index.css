@@ -110,23 +110,30 @@ body {
 }
 
 .studio-hero {
-  background: #11140f;
+  isolation: isolate;
+  min-height: min(100svh, 56rem);
+  padding: clamp(8rem, 15vh, 11rem) 0 2.5rem;
+  background: radial-gradient(ellipse at 76% 10%, #3a2e17, transparent 60%), #0e100e;
 }
 .studio-hero-network {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #10120ff2 0%, #10120fba 35%, #10120f40 68%, #10120f26 100%),
-              linear-gradient(0deg, #080808 0%, transparent 23%),
-              url("/network.webp") right center / cover no-repeat;
+  background: url("/network.webp") center / cover no-repeat;
+  opacity: .36;
+  mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
 }
 .studio-hero-mark {
   position: absolute;
-  right: -4%;
-  top: 12%;
-  width: 45%;
-  height: 65%;
-
+  left: max(-9rem, calc(50% - 49rem));
+  top: 43%;
+  width: min(95vw, 77rem);
+  transform: translateY(-50%);
+  opacity: .115;
 }
+.studio-hero .intake-buttons { justify-content: center; }
+.studio-hero .intake-chat { background: #ffc329; border-color: #ffc329; }
+.studio-hero .intake-chat:hover { background: #ffda78; }
+.studio-hero .intake-qa { background: #151511da; }
 .intake-prompt {
   max-width: 32rem;
   color: #d1d2c7;
@@ -168,6 +175,7 @@ body {
 .intake-actions :is(a,button):focus-visible { outline: 3px solid #ffce55; outline-offset: 4px; }
 @media (max-width: 639px) {
   .studio-hero-network { background-position: 62% center; }
-  .studio-hero-mark { opacity: .16; width: 65%; top: 5%; height: 40%; }
+  .studio-hero { padding: 7.75rem 0 4rem; min-height: auto; }
+  .studio-hero-mark { left: -27%; width: 145%; max-width: none; top: 38%; opacity: .09; }
   .intake-buttons > * { padding-inline: 1rem; }
 }

@@ -29,7 +29,7 @@ const HomePage = () => (
 
         <main>
             {/* HERO */}
-            <section className="studio-hero relative min-h-[100dvh] flex items-center pt-40 lg:pt-48 pb-12 overflow-hidden">
+            <section className="studio-hero relative flex items-center text-center overflow-hidden">
                 <div aria-hidden="true" className="studio-hero-network" />
                 <svg aria-hidden="true" className="studio-hero-mark pointer-events-none" viewBox="0 0 799 818">
                     <defs>
@@ -52,7 +52,7 @@ const HomePage = () => (
                     </Reveal>
 
                     <Reveal delay={0.08}>
-                        <h1 className="font-display text-5xl sm:text-7xl lg:text-[6rem] leading-[1.05] tracking-tight font-medium text-foreground max-w-4xl mb-6">
+                        <h1 className="font-display text-5xl sm:text-7xl lg:text-[6rem] leading-[1.05] tracking-tight font-medium text-foreground max-w-4xl mx-auto mb-4">
                             Big Ideas
                             <br />
                             <span className="italic text-gradient-neon pr-[0.15em]">Given Wings</span>
@@ -60,30 +60,97 @@ const HomePage = () => (
                     </Reveal>
 
                     <Reveal delay={0.16}>
-                        <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mb-6 leading-relaxed">
+                        <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-7 leading-relaxed">
                             Taking Flight brings together inventors, operators, strategic investors &amp; enterprise partners to help defensible ideas find their way to market.
                         </p>
                     </Reveal>
 
                     <Reveal delay={0.24}>
-                        <IntakeActions showVentures />
+                        <IntakeActions showVentures compact />
                     </Reveal>
 
-                    <div className="mt-14 lg:mt-20 w-full max-w-4xl">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 py-10 border-t border-b border-white/10">
-                            <div className="flex flex-col items-center md:items-start text-center md:text-left px-6">
-                                <CountUp value={10} suffix="+" suffixClassName="text-[#F5A623]" delay={250} duration={2000} className="text-5xl md:text-6xl font-display font-bold text-white leading-none mb-3" />
-                                <span className="text-sm text-muted-foreground">Years advising founders</span>
+                    <div className="mt-9 sm:mt-12 mx-auto w-full max-w-4xl">
+                        <div className="hero-stats grid grid-cols-3 py-5 sm:py-7 border-t border-b border-white/10">
+                            <div className="flex flex-col items-center text-center px-1 sm:px-6">
+                                <CountUp value={10} suffix="+" suffixClassName="text-[#F5A623]" delay={250} duration={2000} className="text-3xl sm:text-5xl font-display font-bold text-white leading-none mb-3" />
+                                <span className="text-xs sm:text-sm text-muted-foreground">Years advising founders</span>
                             </div>
-                            <div className="flex flex-col items-center md:items-start text-center md:text-left px-6 md:border-l border-white/10">
-                                <CountUp value={6} delay={450} duration={2000} className="text-5xl md:text-6xl font-display font-bold text-white leading-none mb-3" />
-                                <span className="text-sm text-muted-foreground">Active ventures in market</span>
+                            <div className="flex flex-col items-center text-center px-1 sm:px-6 border-l border-white/10">
+                                <CountUp value={6} delay={450} duration={2000} className="text-3xl sm:text-5xl font-display font-bold text-white leading-none mb-3" />
+                                <span className="text-xs sm:text-sm text-muted-foreground">Active ventures in market</span>
                             </div>
-                            <div className="flex flex-col items-center md:items-start text-center md:text-left px-6 md:border-l border-white/10">
-                                <CountUp value={3} delay={650} duration={2000} className="text-5xl md:text-6xl font-display font-bold text-white leading-none mb-3" />
-                                <span className="text-sm text-muted-foreground">Live products deployed</span>
+                            <div className="flex flex-col items-center text-center px-1 sm:px-6 border-l border-white/10">
+                                <CountUp value={3} delay={650} duration={2000} className="text-3xl sm:text-5xl font-display font-bold text-white leading-none mb-3" />
+                                <span className="text-xs sm:text-sm text-muted-foreground">Live products deployed</span>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* TWO WAYS WE WORK */}
+            <section
+                id="services"
+                className="py-24 lg:py-32 bg-background border-t border-white/5 relative overflow-hidden scroll-mt-24"
+            >
+                <SectionTexture />
+                <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
+                    <Reveal>
+                        <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
+                            <h2 className="text-primary font-mono font-medium tracking-[0.15em] uppercase text-xs mb-4">
+                                What We Do
+                            </h2>
+                            <h3 className="font-display text-5xl lg:text-7xl font-medium text-foreground leading-[1.05]">
+                                Two ways we work.
+                            </h3>
+                        </div>
+                    </Reveal>
+                    <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
+                        <Reveal>
+                            <Link
+                                to="/advisory"
+                                className="group h-full p-10 rounded-3xl bg-card border border-border hover:border-primary/30 transition-all duration-500 flex flex-col relative overflow-hidden"
+                            >
+                                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                                <h4 className="font-display text-3xl font-medium text-foreground mb-4 relative">
+                                    Advisory &amp; Consultancy
+                                </h4>
+                                <p className="text-muted-foreground leading-relaxed mb-10 flex-grow relative">
+                                    Hire us to work alongside you. Strategy, business development, IP commercialisation
+                                    and go-to-market support — for founders and inventors who need an experienced hand.
+                                </p>
+                                <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground group-hover:text-primary transition-colors relative">
+                                    Explore Advisory
+                                    <ArrowRight
+                                        size={16}
+                                        className="group-hover:translate-x-1 transition-transform"
+                                    />
+                                </span>
+                            </Link>
+                        </Reveal>
+                        <Reveal delay={0.06}>
+                            <Link
+                                to="/ventures"
+                                className="group h-full p-10 rounded-3xl bg-card border border-border hover:border-primary/30 transition-all duration-500 flex flex-col relative overflow-hidden"
+                            >
+                                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                                <h4 className="font-display text-3xl font-medium text-foreground mb-4 relative">
+                                    Venture Commercialisation
+                                </h4>
+                                <p className="text-muted-foreground leading-relaxed mb-10 flex-grow relative">
+                                    Taking Flight supports inventor &amp; client Ric Richardson across his portfolio of
+                                    emerging technologies, helping develop commercial opportunities &amp; strategic
+                                    partnerships.
+                                </p>
+                                <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground group-hover:text-primary transition-colors relative">
+                                    Explore Ric&apos;s Portfolio
+                                    <ArrowRight
+                                        size={16}
+                                        className="group-hover:translate-x-1 transition-transform"
+                                    />
+                                </span>
+                            </Link>
+                        </Reveal>
                     </div>
                 </div>
             </section>
@@ -198,73 +265,6 @@ const HomePage = () => (
                         </div>
                     </Reveal>
 
-                </div>
-            </section>
-
-            {/* TWO WAYS WE WORK */}
-            <section
-                id="services"
-                className="py-24 lg:py-32 bg-background border-t border-white/5 relative overflow-hidden scroll-mt-24"
-            >
-                <SectionTexture />
-                <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
-                    <Reveal>
-                        <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
-                            <h2 className="text-primary font-mono font-medium tracking-[0.15em] uppercase text-xs mb-4">
-                                What We Do
-                            </h2>
-                            <h3 className="font-display text-5xl lg:text-7xl font-medium text-foreground leading-[1.05]">
-                                Two ways we work.
-                            </h3>
-                        </div>
-                    </Reveal>
-                    <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
-                        <Reveal>
-                            <Link
-                                to="/advisory"
-                                className="group h-full p-10 rounded-3xl bg-card border border-border hover:border-primary/30 transition-all duration-500 flex flex-col relative overflow-hidden"
-                            >
-                                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                                <h4 className="font-display text-3xl font-medium text-foreground mb-4 relative">
-                                    Advisory &amp; Consultancy
-                                </h4>
-                                <p className="text-muted-foreground leading-relaxed mb-10 flex-grow relative">
-                                    Hire us to work alongside you. Strategy, business development, IP commercialisation
-                                    and go-to-market support — for founders and inventors who need an experienced hand.
-                                </p>
-                                <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground group-hover:text-primary transition-colors relative">
-                                    Explore Advisory
-                                    <ArrowRight
-                                        size={16}
-                                        className="group-hover:translate-x-1 transition-transform"
-                                    />
-                                </span>
-                            </Link>
-                        </Reveal>
-                        <Reveal delay={0.06}>
-                            <Link
-                                to="/ventures"
-                                className="group h-full p-10 rounded-3xl bg-card border border-border hover:border-primary/30 transition-all duration-500 flex flex-col relative overflow-hidden"
-                            >
-                                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                                <h4 className="font-display text-3xl font-medium text-foreground mb-4 relative">
-                                    Venture Commercialisation
-                                </h4>
-                                <p className="text-muted-foreground leading-relaxed mb-10 flex-grow relative">
-                                    Taking Flight supports inventor &amp; client Ric Richardson across his portfolio of
-                                    emerging technologies, helping develop commercial opportunities &amp; strategic
-                                    partnerships.
-                                </p>
-                                <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground group-hover:text-primary transition-colors relative">
-                                    Explore Ric&apos;s Portfolio
-                                    <ArrowRight
-                                        size={16}
-                                        className="group-hover:translate-x-1 transition-transform"
-                                    />
-                                </span>
-                            </Link>
-                        </Reveal>
-                    </div>
                 </div>
             </section>
 
