@@ -118,3 +118,6 @@
     100% { transform: translateX(-50%); }
   }
 }
+
+/* Leave the bottom corner available for the homepage chat launcher. */
+body:has([data-tf-little-bird]) button[aria-label="Back to top"] { bottom: 5.75rem; }
