@@ -66,6 +66,11 @@ export function Hero() {
         </FadeIn>
 
         {/* Info Panel */}
+        <div className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+          <button type="button" data-tf-chat="" className="underline underline-offset-4">Talk it through with Little Bird</button>
+          <a href={`${import.meta.env.BASE_URL}little-bird/index.html?view=qa`} className="underline underline-offset-4">Fill in the Q&amp;A at my pace</a>
+        </div>
+
         <FadeIn delay={0.6} className="mt-24 lg:mt-32 w-full max-w-4xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 py-8 border-t border-b border-white/10">
             <div className="flex flex-col items-center md:items-start text-center md:text-left px-4">

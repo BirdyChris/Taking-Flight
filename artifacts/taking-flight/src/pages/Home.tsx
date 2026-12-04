@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { LittleBird } from "@/components/LittleBird";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
@@ -35,6 +36,7 @@ export default function Home() {
         <Cta />
       </main>
       <Footer />
+      <LittleBird />
     </div>
   );
 }
