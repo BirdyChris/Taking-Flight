@@ -1,1 +1,0 @@
-- [Check git before assuming content is lost](check-git-first.md) — always check git log/show before saying content is gone or rebuilding from scratch.

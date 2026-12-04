@@ -1,0 +1,177 @@
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 3%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 45 100% 50%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 5%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 45 100% 50%;
+    --radius: 1rem;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: "Outfit", "DM Sans", sans-serif;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.text-gradient-neon {
+  background: linear-gradient(100deg, #ffd24a 0%, #ffbf00 45%, #f0a500 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  width: max-content;
+  animation: marquee-scroll 45s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.studio-hero {
+  background: #11140f;
+}
+.studio-hero-network {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #10120ff2 0%, #10120fba 35%, #10120f40 68%, #10120f26 100%),
+              linear-gradient(0deg, #080808 0%, transparent 23%),
+              url("/network.webp") right center / cover no-repeat;
+}
+.studio-hero-mark {
+  position: absolute;
+  right: -4%;
+  top: 12%;
+  width: 45%;
+  height: 65%;
+  object-fit: contain;
+  opacity: .85;
+  filter: contrast(2.8);
+  mask-image: radial-gradient(ellipse closest-side, black 68%, transparent 100%);
+  mix-blend-mode: screen;
+}
+.intake-prompt {
+  max-width: 32rem;
+  color: #d1d2c7;
+  font-size: 1rem;
+  line-height: 1.55;
+  margin-bottom: 1.1rem;
+}
+.intake-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+.intake-buttons > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 46px;
+  padding: .72rem 1.3rem;
+  border: 1px solid #77796a;
+  border-radius: 999px;
+  font-weight: 650;
+  transition: background-color .18s ease;
+}
+.intake-chat { background: #ffd058; color: #15150e; border-color: #ffd058; }
+.intake-chat:hover { background: #ffdf89; }
+.intake-qa { background: #191c17cc; color: #faf9ef; }
+.intake-qa:hover { background: #363930; }
+.intake-ventures {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .75rem;
+  padding: .5rem 0;
+  color: #cfcec2;
+  font-size: .95rem;
+}
+.intake-ventures:hover { text-decoration: underline; }
+.intake-actions :is(a,button):focus-visible { outline: 3px solid #ffce55; outline-offset: 4px; }
+@media (max-width: 639px) {
+  .studio-hero-network { background-position: 62% center; }
+  .studio-hero-mark { opacity: .16; width: 65%; top: 5%; height: 40%; }
+  .intake-buttons > * { padding-inline: 1rem; }
+}
