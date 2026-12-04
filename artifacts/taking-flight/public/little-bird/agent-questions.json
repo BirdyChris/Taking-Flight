@@ -1,0 +1,16 @@
+{
+  "studio": "Taking Flight",
+  "instructions": "Use only the founder’s approved, non-confidential information. Fill the answers object using the questions below. Paste just that object in Little Bird chat for review. The founder chooses whether to request a quote or transcript.",
+  "questions": {
+    "venture": "What are you working on?",
+    "decision": "What decision or deliverable would make this useful for you?",
+    "evidence": "What have you tried so far, and what did you learn?",
+    "constraints": "Is there a deadline or budget Chris should allow for?"
+  },
+  "answers": {
+    "venture": "",
+    "decision": "",
+    "evidence": "",
+    "constraints": ""
+  }
+}

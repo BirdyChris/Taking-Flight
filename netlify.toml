@@ -1,0 +1,5 @@
+[build]
+  base = "netlify"
+  command = "node build-intake.mjs"
+  publish = "dist"
+  functions = "functions"
