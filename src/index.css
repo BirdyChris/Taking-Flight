@@ -125,11 +125,7 @@ body {
   top: 12%;
   width: 45%;
   height: 65%;
-  object-fit: contain;
-  opacity: .85;
-  filter: contrast(2.8);
-  mask-image: radial-gradient(ellipse closest-side, black 68%, transparent 100%);
-  mix-blend-mode: screen;
+
 }
 .intake-prompt {
   max-width: 32rem;

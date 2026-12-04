@@ -31,7 +31,18 @@ const HomePage = () => (
             {/* HERO */}
             <section className="studio-hero relative min-h-[100dvh] flex items-center pt-40 lg:pt-48 pb-12 overflow-hidden">
                 <div aria-hidden="true" className="studio-hero-network" />
-                <img alt="" aria-hidden="true" src={BIRD_MARK} className="studio-hero-mark pointer-events-none" />
+                <svg aria-hidden="true" className="studio-hero-mark pointer-events-none" viewBox="0 0 799 818">
+                    <defs>
+                        <filter id="isolate-hero-bird" colorInterpolationFilters="sRGB">
+                            {/* The source artwork has a grey grid. Only the white strokes and gold beak carry highlights. */}
+                            <feColorMatrix type="matrix" values="1 0 0 0 0
+                                                                 0 1 0 0 0
+                                                                 0 0 1 0 0
+                                                                 2.5 0 0 0 -1.35" />
+                        </filter>
+                    </defs>
+                    <image href={BIRD_MARK} width="799" height="818" filter="url(#isolate-hero-bird)" />
+                </svg>
                 <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full">
                     <Reveal>
                         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-sm font-medium text-muted-foreground mb-8">
