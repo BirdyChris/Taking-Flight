@@ -32,3 +32,23 @@
   #chat,#qa{flex:none;min-height:280px}
   #thread{max-height:65dvh}
 }
+
+/* Contact-only callback. Keep the existing warning above both paths. */
+#callOption{flex:none;padding:0 16px 10px;background:#fff6d9;border-bottom:1px solid #e3d7b9}
+.desk:has(#callOption:not([hidden])) #notice{border-bottom:0;padding-bottom:9px}
+#openCall{display:block;border:0;border-radius:22px;padding:10px 16px;background:var(--gold);font-weight:700;font-size:.88rem;line-height:1.35;margin:0;max-width:100%;text-align:left}
+#openCall:hover,.primary:hover{background:#ffda78}
+.callHint{padding:12px 14px;background:#f1f3e9;border-radius:12px;margin:10px 0 16px}
+#callStatus{margin:12px 0;color:#244e34;font-size:.94rem}
+#callHeading:focus{outline:0}
+#call .field input,#callNote{padding:11px}
+#callback .muted{font-weight:400}
+
+@media(max-width:500px){
+  #openCall{font-size:.84rem;padding:9px 13px}
+}
+@media(max-height:520px){
+  .desk:has(#callOption:not([hidden])){overflow-y:auto}
+  #callOption:not([hidden]) ~ :is(#chat,#qa){flex:none;min-height:280px}
+  #callOption:not([hidden]) ~ #chat #thread{max-height:65dvh}
+}
