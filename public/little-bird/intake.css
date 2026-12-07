@@ -52,3 +52,12 @@
   #callOption:not([hidden]) ~ :is(#chat,#qa){flex:none;min-height:280px}
   #callOption:not([hidden]) ~ #chat #thread{max-height:65dvh}
 }
+
+.embedded nav{flex:none;position:sticky;top:0;z-index:2}
+@media(min-width:650px){
+  .embedded #review{padding:24px 36px}
+  .embedded #summary textarea{min-height:90px}
+  .embedded #delivery{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+  .embedded #delivery > :is(p,button){grid-column:1/-1}
+  .embedded #deliver{justify-self:start}
+}
