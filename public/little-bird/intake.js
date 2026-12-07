@@ -305,7 +305,7 @@ import guide from "./guide.mjs";
   };
   if(embedded) {
     $("home").hidden = true;
-    document.documentElement.classList.add("embedded");$("close").hidden=false;
+    document.documentElement.classList.add("embedded");$("close").hidden=params.get("parentClose")==="1";
     const close=()=>window.parent.postMessage({type:"tf-little-bird-close"},"*");
     $("close").onclick=close;document.addEventListener("keydown",e=>{if(e.key==="Escape") close();});
   }
