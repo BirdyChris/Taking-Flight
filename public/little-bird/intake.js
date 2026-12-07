@@ -16,6 +16,35 @@ import guide from "./guide.mjs";
   const ai = $("aiMode");
   ai.checked = false;
   ai.disabled = preview;
+  let inCall=false, activeAI=null, callBusy=false;
+  const callForm=$("callback");
+  $("testNotice").hidden=preview || !location.hostname.startsWith("deploy-preview-");
+  if(preview) $("requestCall").textContent="Test call request";
+  $("openCall").onclick=()=>display("call");
+  callForm.oninput=()=>{$("callStatus").textContent="";};
+  callForm.onsubmit=async event=>{
+    event.preventDefault();
+    if(!inCall || callBusy || !callForm.reportValidity()) return;
+    const name=$("callName").value.trim(), email=$("callEmail").value.trim();
+    if(!name || !email){$("callStatus").textContent="Please add your name and email.";return;}
+    // Deliberately construct a new allowlist. Never consult state.answers, messages or copy options.
+    const request={name,email,request:"Call requested",message:$("callNote").value.trim()};
+    const status=$("callStatus");
+    callBusy=true; $("requestCall").disabled=true;
+    try {
+      if(!preview) await sendEnquiry(request);
+      if(!inCall) return;
+      callForm.reset();
+      status.textContent=preview ? "Preview only. No request sent. After submission you would see “Callback requested. No call has been booked. Chris can email you to arrange a time.”" :
+        "Callback requested. No call has been booked. Chris can email you to arrange a time.";
+    } catch {status.textContent="We couldn’t confirm submission. No call has been booked.";}
+    finally{
+      callBusy=false;
+      $("requestCall").disabled=false;
+      if(inCall) status.scrollIntoView({block:"nearest"});
+    }
+  };
+  window.addEventListener("pagehide",()=>{callForm.reset();activeAI?.abort();});
   const fresh = () => ({answers:{}, messages:[], saved:false});
   function restore() {
     try {
@@ -76,11 +105,20 @@ import guide from "./guide.mjs";
     $("deliveryStatus").textContent = "";
   }
   function display(view) {
-    for (const v of ["chat","qa","review"]) $(v).hidden = v!==view;
+    if(inCall && view!=="call"){callForm.reset();$("callStatus").textContent="";}
+    inCall=view==="call";
+    $("notice").hidden=inCall;
+    $("callOption").hidden=inCall || view==="review";
+    if(inCall){
+      ai.checked=false; activeAI?.abort(); revision++; replying=false;
+      $("composer").querySelector("button").disabled=false; chips();
+    }
+    for (const v of ["chat","qa","review","call"]) $(v).hidden = v!==view;
     for (const button of document.querySelectorAll("nav button")) {
       if(button.dataset.view===view) button.setAttribute("aria-current","page");
       else button.removeAttribute("aria-current");
     }
+    if(inCall){$("call").scrollTop=0;$("callHeading").focus({preventScroll:true});}
     if (view==="review") renderSummary();
     if (view==="chat") $("thread").scrollTop = $("thread").scrollHeight;
     if(!embedded && location.protocol!=="file:") {
@@ -136,20 +174,22 @@ import guide from "./guide.mjs";
     return {};
   }
   async function consult(text) {
-    if (!ai.checked || preview) return null;
+    if (inCall || !ai.checked || preview) return null;
+    const controller=activeAI=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),16000);
     $("quick").textContent = "Little Bird is reviewing your brief…";
     try {
-      const result=await fetch("/.netlify/functions/little-bird",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text, brief:state.answers}),signal:AbortSignal.timeout(16000)});
+      const result=await fetch("/.netlify/functions/little-bird",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text, brief:state.answers}),signal:controller.signal});
       if(!result.ok || !result.headers.get("content-type")?.includes("application/json")) {
         return null;
       }
       const data=await result.json();
       return typeof data.answer==="string" ? data.answer.slice(0,1200) : null;
-    } catch {return null;}
+    } catch {return null;} finally {clearTimeout(timeout);if(activeAI===controller) activeAI=null;}
   }
   async function talk(value,force=false) {
     const text=value.trim().slice(0,6000);
-    if(!text || replying) return;
+    if(inCall || !text || replying) return;
     const ticket=revision;
     replying=true; $("message").value=""; $("composer").querySelector("button").disabled=true; chips();
     say("visitor",text);
@@ -216,7 +256,7 @@ import guide from "./guide.mjs";
   }
   async function submit(e) {
     e.preventDefault();
-    if(deliveryPending || (!$("quote").checked && !$("copy").checked)) return;
+    if(inCall || deliveryPending || (!$("quote").checked && !$("copy").checked)) return;
     if(!state.answers.venture?.trim() || state.answers.venture==="Left open") {
       $("deliveryStatus").textContent="Add a short description of your venture in Edit answers first.";return;
     }
@@ -266,5 +306,5 @@ import guide from "./guide.mjs";
     $("close").onclick=close;document.addEventListener("keydown",e=>{if(e.key==="Escape") close();});
   }
   if(state.messages.length) state.messages.forEach(renderMessage);else say("bot",guide.greeting);
-  choices();chips();const view=params.get("view");display(["qa","review"].includes(view)?view:"chat");
+  choices();chips();const view=params.get("view");display(["qa","review","call"].includes(view)?view:"chat");
 })();
