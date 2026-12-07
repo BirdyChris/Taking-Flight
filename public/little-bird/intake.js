@@ -126,6 +126,7 @@ import guide from "./guide.mjs";
     }
   }
   function renderSummary() {
+    $("draftNotice").hidden = Boolean(lastSubmission || deliveryPending || $("deliveryStatus").textContent);
     $("summary").replaceChildren();
     for (const f of fields) {
       const el = node("div",undefined,"entry");
@@ -145,9 +146,9 @@ import guide from "./guide.mjs";
       quick("How do quotes work?",()=>talk("How do quotes work?",true));
       quick("Fill in the Q&A",()=>display("qa"));
     } else if (nextField()) {
-      if (nextField().key!=="venture") quick("Leave this open",()=>talk("Leave this open"));
-      quick("Review my brief",()=>display("review"));
-    } else quick("Review my brief",()=>display("review"));
+      if (nextField().key!=="venture") quick("Skip this question",()=>talk("Leave this open"));
+      quick("Review my draft",()=>display("review"));
+    } else quick("Review my draft",()=>display("review"));
   }
   function localQuestion(text,force) {
     const lower = text.toLowerCase();
@@ -246,6 +247,7 @@ import guide from "./guide.mjs";
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   function choices() {
+    if (deliveryPending) $("draftNotice").hidden = true;
     $("includeWrap").hidden=!$("copy").checked;
     if(!$("copy").checked) $("includeChat").checked=false;
     const selected=$("copy").checked || $("quote").checked;
