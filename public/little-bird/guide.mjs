@@ -84,7 +84,7 @@ export default {
         "charge",
         "fee"
       ],
-      "answer": "Chris quotes against the work you need. You can ask for a quote after reviewing your brief. Include the outcome and any budget you have in mind. Chris reviews the scope and price before any work is agreed."
+      "answer": "Chris quotes against the work you need. Mention in your brief if you’d like a quote. Include the outcome and any budget you have in mind. Chris reviews the scope and price before any work is agreed."
     },
     {
       "id": "copy",
@@ -97,7 +97,7 @@ export default {
         "save",
         "email me"
       ],
-      "answer": "Yes. In Review brief, you can download your brief or chat transcript immediately. You can also request an emailed copy from Taking Flight, with or without requesting a quote."
+      "answer": "Yes. In Review brief, you can download your brief or chat transcript immediately. Downloads stay on your device."
     },
     {
       "id": "ip",

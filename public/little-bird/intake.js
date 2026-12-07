@@ -7,7 +7,7 @@ import guide from "./guide.mjs";
   const params = new URLSearchParams(location.search);
   const embedded = window.parent !== window && params.get("embed") === "1";
   const preview = !guide.deliveryEnabled || params.has("preview") || location.protocol === "file:" || window.TF_PRIVATE_PREVIEW === true;
-  if (preview) $("deliveryNote").textContent = "Private preview. You can test these choices or download your copy here.";
+
   const storageKey = "taking-flight.little-bird.v1";
   let replying = false;
   let deliveryPending = false;
@@ -89,7 +89,7 @@ import guide from "./guide.mjs";
   const nextField = () => fields.find(f=>!state.answers[f.key]?.trim());
   function question() {
     const missing=nextField();
-    if(!missing) return "Your brief is ready to review. You can edit it, keep a copy or ask Chris for a quote.";
+    if(!missing) return "Your brief is ready to review. You can edit it, download a copy or send an enquiry to Chris.";
     if(missing.key==="evidence") {
       const ask=state.answers.decision || "";
       if(/licens|patent|invention/i.test(ask)) return "Has a potential licensee or buyer tested the idea? A non-confidential summary is enough.";
@@ -119,17 +119,26 @@ import guide from "./guide.mjs";
       else button.removeAttribute("aria-current");
     }
     if(inCall){$("call").scrollTop=0;$("callHeading").focus({preventScroll:true});}
-    if (view==="review") renderSummary();
+    if (view==="review") { renderSummary(); $("review").scrollTop=0; }
     if (view==="chat") $("thread").scrollTop = $("thread").scrollHeight;
     if(!embedded && location.protocol!=="file:") {
       try { const url = new URL(location.href); url.searchParams.set("view",view); history.replaceState(null,"",url); } catch {}
     }
   }
   function renderSummary() {
+    $("draftNotice").hidden = Boolean(lastSubmission || deliveryPending || $("deliveryStatus").textContent);
     $("summary").replaceChildren();
     for (const f of fields) {
-      const el = node("div",undefined,"entry");
-      el.append(node("strong",f.label), node("p",state.answers[f.key] || "Left open"));
+      const el = node("label",f.label,"field");
+      const input = document.createElement("textarea");
+      input.rows=2; input.maxLength=6000; input.placeholder="Left open";
+      input.value=state.answers[f.key] || "";
+      input.oninput=()=>{
+        const source=$("field-"+f.key);
+        source.value=input.value;
+        source.dispatchEvent(new Event("input"));
+      };
+      el.append(input);
       $("summary").append(el);
     }
   }
@@ -145,9 +154,9 @@ import guide from "./guide.mjs";
       quick("How do quotes work?",()=>talk("How do quotes work?",true));
       quick("Fill in the Q&A",()=>display("qa"));
     } else if (nextField()) {
-      if (nextField().key!=="venture") quick("Leave this open",()=>talk("Leave this open"));
-      quick("Review my brief",()=>display("review"));
-    } else quick("Review my brief",()=>display("review"));
+      if (nextField().key!=="venture") quick("Skip this question",()=>talk("Leave this open"));
+      quick("Review my draft",()=>display("review"));
+    } else quick("Review my draft",()=>display("review"));
   }
   function localQuestion(text,force) {
     const lower = text.toLowerCase();
@@ -236,6 +245,7 @@ import guide from "./guide.mjs";
       if(ticket!==revision) return;
       say("bot",feedback ? "AI feedback · " + feedback : (useAI ? "AI unavailable. " : "") + question());
     }
+    if (!$("review").hidden) renderSummary();
     replying=false; $("composer").querySelector("button").disabled=false; chips(); persist();
   }
   const briefText = () => fields.map(f=>f.label+"\n"+(state.answers[f.key] || "Left open")).join("\n\n");
@@ -245,34 +255,28 @@ import guide from "./guide.mjs";
     const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
-  function choices() {
-    $("includeWrap").hidden=!$("copy").checked;
-    if(!$("copy").checked) $("includeChat").checked=false;
-    const selected=$("copy").checked || $("quote").checked;
-    $("recipient").hidden=$("deliver").hidden=!selected;
-    $("name").required=$("email").required=selected;
-    $("deliver").textContent=preview?"Test request":"Send request";
-    $("deliver").disabled=deliveryPending;
-  }
   async function submit(e) {
     e.preventDefault();
-    if(inCall || deliveryPending || (!$("quote").checked && !$("copy").checked)) return;
-    if(!state.answers.venture?.trim() || state.answers.venture==="Left open") {
-      $("deliveryStatus").textContent="Add a short description of your venture in Edit answers first.";return;
+    if(replying){$("deliveryStatus").textContent="Please wait for the chat reply, then review your draft.";return;}
+    if(inCall || deliveryPending || $("review").hidden) return;
+    const status=$("deliveryStatus");
+    const name=$("name").value.trim(), email=$("email").value.trim();
+    if(!name || !email){status.textContent="Please add your name and email.";return;}
+    if(!state.answers.venture?.trim() || state.answers.venture.trim()==="Left open") {
+      status.textContent="Please add a short description under Your venture.";return;
     }
-    const opts=[$("quote").checked?"Quote requested":null,$("copy").checked?"Email copy requested":null].filter(Boolean).join(" · ");
-    const brief=briefText();
-    const transcript=$("copy").checked && $("includeChat").checked?"\n\nRequested transcript\n"+chatText():"";
-    const payload={name:$("name").value.trim(),email:$("email").value.trim(),_subject:"Taking Flight | "+opts,message:opts+"\n\n"+brief+transcript};
+    const payload={name,email,request:"Website enquiry",message:briefText()};
     const key=JSON.stringify(payload);
-    if(key===lastSubmission){$("deliveryStatus").textContent="This request has already been recorded for this draft.";return;}
-    if(preview){lastSubmission=key;$("deliveryStatus").textContent="Preview complete. Your choices were recorded in this session. No email or enquiry was sent.";return;}
-    deliveryPending=true;choices();$("deliveryStatus").textContent="Sending your request…";
+    if(key===lastSubmission){status.textContent="This enquiry was already submitted.";return;}
+    if(preview){status.textContent="Preview only. No enquiry sent.";return;}
+    deliveryPending=true; $("deliver").disabled=true; $("draftNotice").hidden=true;
+    status.textContent="Sending your enquiry…";
     try {
-      await sendEnquiry({name:payload.name, email:payload.email, request:opts, message:payload.message});
-      lastSubmission=key;$("deliveryStatus").textContent="Taking Flight received your request. "+($("quote").checked?"Chris will review the brief. ":"")+($("copy").checked?"Your email-copy request is included.":"");
-    } catch {$("deliveryStatus").textContent="Delivery could not be confirmed. Your brief is still here to download. You can also use Taking Flight’s contact page.";}
-    finally {deliveryPending=false;choices();}
+      await sendEnquiry(payload);
+      lastSubmission=key;
+      status.textContent="Enquiry submitted successfully.";
+    } catch {status.textContent="Delivery could not be confirmed. Your draft is still here to download.";}
+    finally {deliveryPending=false; $("deliver").disabled=false;}
   }
   for(const f of fields) {
     const label=node("label",f.label,"field");label.htmlFor="field-"+f.key;label.append(node("small",f.hint));
@@ -288,16 +292,16 @@ import guide from "./guide.mjs";
   $("questions").onsubmit=e=>{e.preventDefault();display("review");};
   $("composer").onsubmit=e=>{e.preventDefault();talk($("message").value);};
   $("message").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();talk($("message").value);}};
-  $("editBrief").onclick=()=>display("qa");
+
   $("downloadBrief").onclick=()=>download("taking-flight-brief.txt",briefText());
   $("downloadChat").onclick=()=>download("little-bird-transcript.txt",chatText());
-  for(const id of ["quote","copy","includeChat"]) $(id).onchange=()=>{choices();$("deliveryStatus").textContent="";};
+  $("delivery").oninput=()=>{$("deliveryStatus").textContent="";};
   $("delivery").onsubmit=submit;
   $("clearDraft").onclick=()=>{
     if(deliveryPending || !confirm("Clear these answers and this chat from this browser?")) return;
     ai.checked=false;revision++;replying=false;state=fresh();lastSubmission="";$("delivery").reset();$("deliveryStatus").textContent="";$("message").value="";$("composer").querySelector("button").disabled=false;
     keep.checked=false;for(const f of fields) $("field-"+f.key).value="";
-    $("thread").replaceChildren();say("bot",guide.greeting);choices();chips();display("chat");persist();
+    $("thread").replaceChildren();say("bot",guide.greeting);chips();display("chat");persist();
   };
   if(embedded) {
     $("home").hidden = true;
@@ -306,5 +310,5 @@ import guide from "./guide.mjs";
     $("close").onclick=close;document.addEventListener("keydown",e=>{if(e.key==="Escape") close();});
   }
   if(state.messages.length) state.messages.forEach(renderMessage);else say("bot",guide.greeting);
-  choices();chips();const view=params.get("view");display(["qa","review","call"].includes(view)?view:"chat");
+  chips();const view=params.get("view");display(["qa","review","call"].includes(view)?view:"chat");
 })();
