@@ -37,18 +37,14 @@
       </form>
     </section>
     <section id="review" class="view scroll" aria-labelledby="reviewTitle" hidden>
-      <div class="section-head"><h2 id="reviewTitle">Your enquiry brief</h2><p><strong id="draftNotice">Nothing has been sent yet.<br></strong>Check what Chris will see. You choose what to send.</p></div>
+      <div class="section-head"><h2 id="reviewTitle">Your enquiry draft</h2><p id="draftNotice">Nothing has been sent yet.</p></div>
       <div id="summary"></div>
-      <div class="row"><button class="link" id="editBrief">Edit answers</button><button class="link" id="downloadBrief">Download brief</button><button class="link" id="downloadChat">Download chat</button></div>
-      <form id="delivery">
-        <fieldset><legend>What would you like?</legend>
-          <label class="choice"><input type="checkbox" id="quote"> Ask Chris for a quote</label>
-          <label class="choice"><input type="checkbox" id="copy"> Ask TF to email me a copy</label>
-          <label class="choice sub" id="includeWrap" hidden><input type="checkbox" id="includeChat"> Include my chat transcript in the email request</label>
-        </fieldset>
-        <div id="recipient" hidden><label class="field">Your name<input id="name" autocomplete="name" maxlength="100"></label><label class="field">Reply email<input type="email" id="email" autocomplete="email" maxlength="254"></label>
-        <p class="muted" id="deliveryNote">Chris reviews requests for a quote.</p></div>
-        <button class="primary" type="submit" id="deliver" hidden>Send request</button>
+      <div class="row"><button class="link" id="downloadBrief">Download brief</button><button class="link" id="downloadChat">Download chat transcript</button></div>
+      <form id="delivery" method="post">
+        <label class="field">Your name<input id="name" autocomplete="name" maxlength="100" required></label>
+        <label class="field">Reply email<input type="email" id="email" autocomplete="email" maxlength="254" required></label>
+        <p class="muted" id="deliveryNote">This sends your reviewed brief and contact details to Taking Flight. It doesn’t send your full chat transcript. Check your brief before sending.</p>
+        <button class="primary" type="submit" aria-describedby="deliveryNote" id="deliver">Send enquiry to Chris</button>
         <p id="deliveryStatus" role="status"></p>
       </form>
       <button class="link quiet" id="clearDraft">Clear this draft</button>
