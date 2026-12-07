@@ -13,10 +13,28 @@
     .launcher:hover{background:#30342b}.launcher:focus-visible{outline:3px solid #ffce51;outline-offset:4px}
     .launcher img{width:42px;height:44px;object-fit:contain}.launcher span{font-size:15px;font-weight:650}
     dialog{position:fixed;inset:auto max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) auto;width:min(412px,calc(100vw - 24px));height:min(635px,calc(100dvh - 32px));padding:0;margin:0;border:1px solid #818474;border-radius:20px;overflow:hidden;box-shadow:0 18px 65px #0005;background:#fffef9}
-    .dismiss{position:absolute;z-index:1;top:18px;right:16px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #626353;border-radius:50%;background:#1a1c18;color:white;font-size:24px;line-height:1;touch-action:manipulation}
-    .dismiss:focus-visible{outline:3px solid #ffce51;outline-offset:2px}
-    dialog::backdrop{background:#0c120b36}iframe{display:block;width:100%;height:100%;border:0}
-    @media(max-width:520px){dialog{inset:auto 0 0;width:100%;max-width:100%;height:min(720px,94dvh);max-height:94dvh;border-radius:18px 18px 0 0}.launcher{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}}
+    dialog[open]{display:flex;flex-direction:column}
+    dialog.expanded{inset:0;margin:auto;width:min(860px,94vw);height:92dvh}
+    dialog::backdrop{background:#0c120b36}
+    iframe{display:block;width:100%;flex:1;min-height:0;border:0}
+    .toolbar{display:flex;align-items:center;flex:none;background:#1a1c18;color:white;padding:7px 8px;gap:2px}
+    .toolbar img{width:32px;height:36px;object-fit:contain}
+    .toolbar strong{margin-right:auto;white-space:nowrap;font-size:15px}
+    .toolbar button{font-size:13px;border:0;color:inherit;background:transparent;min-height:44px;padding:0 7px;border-radius:8px;touch-action:manipulation}
+    .toolbar button:hover{background:#353931}
+    .toolbar button:focus-visible{outline:2px solid #ffce51}
+    .toolbar .reset{color:#ffdc78}
+    .launcher.mini{border-radius:13px 13px 0 0;bottom:0;padding:6px 14px;min-height:46px}
+    .mini img{width:29px;height:32px}
+    .mini::after{content:"⌃";margin-left:18px}
+    @media(max-width:600px),(max-height:500px) and (pointer:coarse){
+      dialog,dialog.expanded{inset:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom)}
+      .toolbar{padding-top:max(6px,env(safe-area-inset-top))}
+      .size{display:none}
+      .launcher{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+      .launcher.mini{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+    }
+    @media(max-width:355px){.toolbar img{display:none}.toolbar button{padding:0 5px}}
   `;
   const button=document.createElement("button");
   button.className="launcher";button.type="button";button.setAttribute("aria-label","Chat with Little Bird");button.setAttribute("aria-haspopup","dialog");
@@ -24,22 +42,56 @@
   const caption=document.createElement("span");caption.textContent="Ask Little Bird";
   button.append(owl,caption);
   const dialog=document.createElement("dialog");dialog.setAttribute("aria-label","Chat with Little Bird");
-  const dismiss=document.createElement("button");
-  dismiss.className="dismiss";
-  dismiss.type="button";
-  dismiss.setAttribute("aria-label","Close Little Bird");
-  dismiss.textContent="×";
-  dismiss.addEventListener("click",()=>dialog.close());
-  dialog.append(dismiss);
+  const toolbar=document.createElement("div");
+  toolbar.className="toolbar";
+  const title=document.createElement("strong");
+  title.textContent="Little Bird";
+  toolbar.append(owl.cloneNode(),title);
+  dialog.append(toolbar);
+  function control(label, action) {
+    const item=document.createElement("button");
+    item.type="button";
+    item.textContent=label;
+    item.addEventListener("click",action);
+    toolbar.append(item);
+    return item;
+  }
+  const reset=control("Start over",()=>{
+    frame.contentDocument?.getElementById("clearDraft")?.click();
+  });
+  reset.className="reset";
+  reset.disabled=true;
+  function minimiseBar(active) {
+    button.classList.toggle("mini",active);
+    caption.textContent=active ? "Little Bird" : "Ask Little Bird";
+    button.setAttribute("aria-label",active ? "Restore Little Bird" : "Chat with Little Bird");
+  }
+  control("Minimise",()=>{
+    minimiseBar(true);
+    trigger=button;
+    dialog.close();
+  });
+  const size=control("Expand",()=>{
+    const expanded=dialog.classList.toggle("expanded");
+    size.textContent=expanded ? "Restore" : "Expand";
+  });
+  size.className="size";
+  const dismiss=control("Close",()=>dialog.close());
+  dismiss.autofocus=true;
   const frame=document.createElement("iframe");frame.title="Little Bird enquiry";dialog.append(frame);
   const page=new URL("index.html",asset);page.searchParams.set("embed","1");
-  page.searchParams.set("parentClose","1");
+  page.searchParams.set("windowControls","1");
+  frame.addEventListener("load",()=>{
+    reset.disabled=!frame.contentDocument?.getElementById("clearDraft");
+  });
   if(script.hasAttribute("data-preview")) page.searchParams.set("preview","1");
   let trigger = button;
   const open = (from) => {
     if (dialog.open) return;
     trigger = from;
-    frame.src = page.href;
+    minimiseBar(false);
+    // Keep the same document, including unsent text and the active tab.
+    if (!frame.hasAttribute("src")) frame.src = page.href;
     dialog.showModal();
   };
   button.onclick = () => open(button);

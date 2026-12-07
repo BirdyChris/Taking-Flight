@@ -298,7 +298,9 @@ import guide from "./guide.mjs";
   $("delivery").oninput=()=>{$("deliveryStatus").textContent="";};
   $("delivery").onsubmit=submit;
   $("clearDraft").onclick=()=>{
-    if(deliveryPending || !confirm("Clear these answers and this chat from this browser?")) return;
+    if(deliveryPending || !confirm("Start over? This clears your chat, draft and contact details from this browser.")) return;
+    activeAI?.abort();
+    $("summary").replaceChildren();
     ai.checked=false;revision++;replying=false;state=fresh();lastSubmission="";$("delivery").reset();$("deliveryStatus").textContent="";$("message").value="";$("composer").querySelector("button").disabled=false;
     keep.checked=false;for(const f of fields) $("field-"+f.key).value="";
     $("thread").replaceChildren();say("bot",guide.greeting);chips();display("chat");persist();
@@ -306,6 +308,10 @@ import guide from "./guide.mjs";
   if(embedded) {
     $("home").hidden = true;
     document.documentElement.classList.add("embedded");$("close").hidden=params.get("parentClose")==="1";
+    if (params.get("windowControls")==="1") {
+      document.querySelector("header").hidden=true;
+      $("clearDraft").hidden=true;
+    }
     const close=()=>window.parent.postMessage({type:"tf-little-bird-close"},"*");
     $("close").onclick=close;document.addEventListener("keydown",e=>{if(e.key==="Escape") close();});
   }
