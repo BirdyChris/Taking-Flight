@@ -13,6 +13,8 @@
     .launcher:hover{background:#30342b}.launcher:focus-visible{outline:3px solid #ffce51;outline-offset:4px}
     .launcher img{width:42px;height:44px;object-fit:contain}.launcher span{font-size:15px;font-weight:650}
     dialog{position:fixed;inset:auto max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) auto;width:min(412px,calc(100vw - 24px));height:min(635px,calc(100dvh - 32px));padding:0;margin:0;border:1px solid #818474;border-radius:20px;overflow:hidden;box-shadow:0 18px 65px #0005;background:#fffef9}
+    .dismiss{position:absolute;z-index:1;top:18px;right:16px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #626353;border-radius:50%;background:#1a1c18;color:white;font-size:24px;line-height:1;touch-action:manipulation}
+    .dismiss:focus-visible{outline:3px solid #ffce51;outline-offset:2px}
     dialog::backdrop{background:#0c120b36}iframe{display:block;width:100%;height:100%;border:0}
     @media(max-width:520px){dialog{inset:auto 0 0;width:100%;max-width:100%;height:min(720px,94dvh);max-height:94dvh;border-radius:18px 18px 0 0}.launcher{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}}
   `;
@@ -22,8 +24,16 @@
   const caption=document.createElement("span");caption.textContent="Ask Little Bird";
   button.append(owl,caption);
   const dialog=document.createElement("dialog");dialog.setAttribute("aria-label","Chat with Little Bird");
+  const dismiss=document.createElement("button");
+  dismiss.className="dismiss";
+  dismiss.type="button";
+  dismiss.setAttribute("aria-label","Close Little Bird");
+  dismiss.textContent="×";
+  dismiss.addEventListener("click",()=>dialog.close());
+  dialog.append(dismiss);
   const frame=document.createElement("iframe");frame.title="Little Bird enquiry";dialog.append(frame);
   const page=new URL("index.html",asset);page.searchParams.set("embed","1");
+  page.searchParams.set("parentClose","1");
   if(script.hasAttribute("data-preview")) page.searchParams.set("preview","1");
   let trigger = button;
   const open = (from) => {
