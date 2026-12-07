@@ -13,7 +13,7 @@
       <div id="thread" role="log" aria-label="Conversation" aria-live="polite"></div>
       <div id="quick" class="chips"></div>
       <form id="composer"><label class="sr" for="message">Your message</label><textarea id="message" rows="2" maxlength="6000" placeholder="Write to Little Bird…"></textarea><button class="send" aria-label="Send message" type="submit">↑</button></form>
-      <p class="privacy">Please share non-confidential information only.</p>
+      <p class="privacy"><label><input type="checkbox" id="aiMode" autocomplete="off"> Use AI feedback</label> · Sends each new message and current brief to OpenAI via Netlify. Keep details non-confidential.</p>
     </section>
     <section id="qa" class="view scroll" aria-labelledby="qaTitle" hidden>
       <div class="section-head"><h2 id="qaTitle">Tell us about your venture.</h2><p>Answer in your own time. You can review everything before sharing.</p>

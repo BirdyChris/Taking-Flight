@@ -13,7 +13,9 @@ import guide from "./guide.mjs";
   let deliveryPending = false;
   let revision = 0;
   let lastSubmission = "";
-  let modelAvailable = false;
+  const ai = $("aiMode");
+  ai.checked = false;
+  ai.disabled = preview;
   const fresh = () => ({answers:{}, messages:[], saved:false});
   function restore() {
     try {
@@ -134,11 +136,11 @@ import guide from "./guide.mjs";
     return {};
   }
   async function consult(text) {
-    if(!modelAvailable) return null;
+    if (!ai.checked || preview) return null;
+    $("quick").textContent = "Little Bird is reviewing your brief…";
     try {
-      const result=await fetch("/.netlify/functions/little-bird",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text}),signal:AbortSignal.timeout(9500)});
+      const result=await fetch("/.netlify/functions/little-bird",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text, brief:state.answers}),signal:AbortSignal.timeout(16000)});
       if(!result.ok || !result.headers.get("content-type")?.includes("application/json")) {
-        if(result.status===404 || result.status===503 || result.ok) modelAvailable=false;
         return null;
       }
       const data=await result.json();
@@ -173,12 +175,14 @@ import guide from "./guide.mjs";
       chips();
       return;
     }
-    const known=localQuestion(text,force);
+    const useAI = ai.checked && !preview && !force && text !== "Leave this open";
+    const known = localQuestion(text,force);
     if(known!==null) {
-      const answer=known || await consult(text) || "That needs Chris’s judgement. I’ve added your question to the brief for you to review.";
+      const feedback = useAI ? await consult(text) : null;
+      const answer=feedback || known || "That needs Chris’s judgement. I’ve added your question to the brief for you to review.";
       if(ticket!==revision) return;
-      if(!known && answer.startsWith("That needs") && !state.answers.decision?.includes(text)) setAnswer("decision",[state.answers.decision,text].filter(Boolean).join("\n"));
-      say("bot",answer+"\n\n"+question());
+      if(!feedback && !known && answer.startsWith("That needs") && !state.answers.decision?.includes(text)) setAnswer("decision",[state.answers.decision,text].filter(Boolean).join("\n"));
+      say("bot", feedback ? "AI feedback · " + feedback : (useAI ? "AI unavailable. " : "") + answer+"\n\n"+question());
     } else {
       const updates=parseBrief(text);
       if(Object.keys(updates).length) for(const [key,value] of Object.entries(updates)) setAnswer(key,value);
@@ -187,7 +191,10 @@ import guide from "./guide.mjs";
         if(missing) setAnswer(missing.key,text==="Leave this open"?"Left open":text);
         else {say("bot","You can update a specific answer in Q&A. Your extra note is in the chat transcript.");}
       }
-      say("bot",question());
+      persist();
+      const feedback = useAI ? await consult(text) : null;
+      if(ticket!==revision) return;
+      say("bot",feedback ? "AI feedback · " + feedback : (useAI ? "AI unavailable. " : "") + question());
     }
     replying=false; $("composer").querySelector("button").disabled=false; chips(); persist();
   }
@@ -248,7 +255,7 @@ import guide from "./guide.mjs";
   $("delivery").onsubmit=submit;
   $("clearDraft").onclick=()=>{
     if(deliveryPending || !confirm("Clear these answers and this chat from this browser?")) return;
-    revision++;replying=false;state=fresh();lastSubmission="";$("delivery").reset();$("deliveryStatus").textContent="";$("message").value="";$("composer").querySelector("button").disabled=false;
+    ai.checked=false;revision++;replying=false;state=fresh();lastSubmission="";$("delivery").reset();$("deliveryStatus").textContent="";$("message").value="";$("composer").querySelector("button").disabled=false;
     keep.checked=false;for(const f of fields) $("field-"+f.key).value="";
     $("thread").replaceChildren();say("bot",guide.greeting);choices();chips();display("chat");persist();
   };
