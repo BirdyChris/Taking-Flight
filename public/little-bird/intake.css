@@ -61,3 +61,9 @@
   .embedded #delivery > :is(p,button){grid-column:1/-1}
   .embedded #deliver{justify-self:start}
 }
+
+/* Keep the chat-versus-enquiry cue alongside the composer. */
+#chatHint{margin:0 0 6px;color:#454b40}
+@media(max-height:620px) and (max-width:500px){
+  #chatHint{margin-bottom:4px}
+}

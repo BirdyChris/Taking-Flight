@@ -166,13 +166,11 @@ import guide from "./guide.mjs";
     $("quick").replaceChildren();
     if(replying) return;
     if(!state.messages.some(m=>m.role==="visitor")) {
-      quick("What does TF do?",()=>talk("What does TF do?",true));
-      quick("How do quotes work?",()=>talk("How do quotes work?",true));
-      quick("Fill in the Q&A",()=>display("qa"));
+      quick("What can Taking Flight help with?",()=>talk("What can Taking Flight help with?",true));
     } else if (nextField()) {
       if (nextField().key!=="venture") quick("Skip this question",()=>talk("Leave this open"));
-      quick("Review my draft",()=>display("review"));
-    } else quick("Review my draft",()=>display("review"));
+      quick("Review brief",()=>display("review"));
+    } else quick("Review brief",()=>display("review"));
   }
   function localQuestion(text,force) {
     const lower = text.toLowerCase();

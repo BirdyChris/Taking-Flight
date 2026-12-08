@@ -2,7 +2,7 @@ export default {
   "name": "Little Bird",
   "deliveryEnabled": true,
   "studio": "Taking Flight",
-  "greeting": "What are you working on, and where would you like a hand?",
+  "greeting": "Ask me what Taking Flight can help with, or tell me what you’re working on and where you’d like a hand.",
   "privacy": "Keep invention details and commercially sensitive information out of this first conversation.",
   "contactEndpoint": "https://formspree.io/f/mlgqbova",
   "fields": [
