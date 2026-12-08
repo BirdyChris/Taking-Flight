@@ -23,6 +23,9 @@
     .toolbar button{font-size:13px;border:0;color:inherit;background:transparent;min-height:44px;padding:0 7px;border-radius:8px;touch-action:manipulation}
     .toolbar button:hover{background:#353931}
     .toolbar button:focus-visible{outline:2px solid #ffce51}
+    .toolbar .window-icon{flex:0 0 44px;width:44px;padding:0;line-height:0}
+    .window-icon:hover{color:#ffdc78}
+    .window-icon svg{pointer-events:none}
     .toolbar .reset{color:#ffdc78}
     .launcher.mini{border-radius:13px 13px 0 0;bottom:0;padding:6px 14px;min-height:46px}
     .mini img{width:29px;height:32px}
@@ -66,17 +69,46 @@
     caption.textContent=active ? "Little Bird" : "Ask Little Bird";
     button.setAttribute("aria-label",active ? "Restore Little Bird" : "Chat with Little Bird");
   }
-  control("Minimise",()=>{
+  const icons = {
+    Minimise: "M5 12h14",
+    Expand: "M14 4h6v6 M20 4L4 20 M4 14v6h6",
+    Restore: "M20 4l-6 6 M14 4v6h6 M4 20l6-6 M4 14h6v6",
+    Close: "M6 6l12 12 M18 6L6 18"
+  };
+  function setIcon(item, label) {
+    item.classList.add("window-icon");
+    item.title = label;
+    item.setAttribute("aria-label", label);
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "16");
+    svg.setAttribute("height", "16");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", icons[label]);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "1.9");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("stroke-linejoin", "round");
+    svg.append(path);
+    item.replaceChildren(svg);
+  }
+  const minimise=control("Minimise",()=>{
     minimiseBar(true);
     trigger=button;
     dialog.close();
   });
   const size=control("Expand",()=>{
     const expanded=dialog.classList.toggle("expanded");
-    size.textContent=expanded ? "Restore" : "Expand";
+    setIcon(size, expanded ? "Restore" : "Expand");
   });
   size.className="size";
   const dismiss=control("Close",()=>dialog.close());
+  setIcon(minimise, "Minimise");
+  setIcon(size, "Expand");
+  setIcon(dismiss, "Close");
   dismiss.autofocus=true;
   const frame=document.createElement("iframe");frame.title="Little Bird enquiry";dialog.append(frame);
   const page=new URL("index.html",asset);page.searchParams.set("embed","1");

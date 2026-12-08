@@ -16,7 +16,8 @@ import guide from "./guide.mjs";
   const ai = $("aiMode");
   ai.checked = false;
   ai.disabled = preview;
-  let inCall=false, activeAI=null, callBusy=false;
+  let inCall=false, activeAI=null, callBusy=false, pendingReply=null;
+  ai.addEventListener("change", () => { if (!ai.checked) activeAI?.abort(); });
   const callForm=$("callback");
   $("testNotice").hidden=preview || !location.hostname.startsWith("deploy-preview-");
   if(preview) $("requestCall").textContent="Test call request";
@@ -86,6 +87,21 @@ import guide from "./guide.mjs";
     renderMessage(m);
     persist();
   }
+  function showPendingReply() {
+    hidePendingReply();
+    pendingReply = node("p", "Little Bird is replying…", "line bot");
+    $("thread").append(pendingReply);
+    $("thread").scrollTop = $("thread").scrollHeight;
+  }
+  function hidePendingReply() {
+    pendingReply?.remove();
+    pendingReply = null;
+  }
+  function modelReply(feedback) {
+    // Keep the conversation moving even when the model only gives commentary.
+    return "AI feedback · " + feedback +
+      ((nextField() && !/\?\s*$/.test(feedback)) ? "\n\n" + question() : "");
+  }
   const nextField = () => fields.find(f=>!state.answers[f.key]?.trim());
   function question() {
     const missing=nextField();
@@ -110,7 +126,7 @@ import guide from "./guide.mjs";
     $("notice").hidden=inCall;
     $("callOption").hidden=inCall || view==="review";
     if(inCall){
-      ai.checked=false; activeAI?.abort(); revision++; replying=false;
+      ai.checked=false; activeAI?.abort(); hidePendingReply(); revision++; replying=false;
       $("composer").querySelector("button").disabled=false; chips();
     }
     for (const v of ["chat","qa","review","call"]) $(v).hidden = v!==view;
@@ -186,21 +202,27 @@ import guide from "./guide.mjs";
     if (inCall || !ai.checked || preview) return null;
     const controller=activeAI=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),16000);
-    $("quick").textContent = "Little Bird is reviewing your brief…";
+    showPendingReply();
     try {
       const result=await fetch("/.netlify/functions/little-bird",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text, brief:state.answers}),signal:controller.signal});
       if(!result.ok || !result.headers.get("content-type")?.includes("application/json")) {
         return null;
       }
       const data=await result.json();
-      return typeof data.answer==="string" ? data.answer.slice(0,1200) : null;
-    } catch {return null;} finally {clearTimeout(timeout);if(activeAI===controller) activeAI=null;}
+      return ai.checked && !controller.signal.aborted && typeof data.answer==="string"
+        ? data.answer.trim().slice(0,1200) || null : null;
+    } catch {return null;} finally {
+      clearTimeout(timeout);
+      if(activeAI===controller) { activeAI=null; hidePendingReply(); }
+    }
   }
   async function talk(value,force=false) {
     const text=value.trim().slice(0,6000);
     if(inCall || !text || replying) return;
     const ticket=revision;
-    replying=true; $("message").value=""; $("composer").querySelector("button").disabled=true; chips();
+    replying=true;
+    if ($("message").value.trim() === text) $("message").value="";
+    $("composer").querySelector("button").disabled=true; chips();
     say("visitor",text);
     if (/^(hi|hello|hey|good morning|good afternoon|thanks|thank you)[!. ]*$/i.test(text)) {
       say("bot", "Hello. "+question()); replying=false; $("composer").querySelector("button").disabled=false; chips(); return;
@@ -231,19 +253,20 @@ import guide from "./guide.mjs";
       const answer=feedback || known || "That needs Chris’s judgement. I’ve added your question to the brief for you to review.";
       if(ticket!==revision) return;
       if(!feedback && !known && answer.startsWith("That needs") && !state.answers.decision?.includes(text)) setAnswer("decision",[state.answers.decision,text].filter(Boolean).join("\n"));
-      say("bot", feedback ? "AI feedback · " + feedback : (useAI ? "AI unavailable. " : "") + answer+"\n\n"+question());
+      say("bot", feedback ? modelReply(feedback) : (useAI && ai.checked ? "AI unavailable. " : "") + answer+"\n\n"+question());
     } else {
       const updates=parseBrief(text);
+      let extraNote="";
       if(Object.keys(updates).length) for(const [key,value] of Object.entries(updates)) setAnswer(key,value);
       else {
         const missing=nextField();
         if(missing) setAnswer(missing.key,text==="Leave this open"?"Left open":text);
-        else {say("bot","You can update a specific answer in Q&A. Your extra note is in the chat transcript.");}
+        else extraNote="Your extra note is in the chat transcript. You can change any brief answer in Q&A.\n\n";
       }
       persist();
       const feedback = useAI ? await consult(text) : null;
       if(ticket!==revision) return;
-      say("bot",feedback ? "AI feedback · " + feedback : (useAI ? "AI unavailable. " : "") + question());
+      say("bot",feedback ? modelReply(feedback) : (useAI && ai.checked ? "AI unavailable. " : "") + extraNote + question());
     }
     if (!$("review").hidden) renderSummary();
     replying=false; $("composer").querySelector("button").disabled=false; chips(); persist();
@@ -290,8 +313,24 @@ import guide from "./guide.mjs";
   $("saveNote").textContent="You can leave this tab open and come back. Use Save this draft to keep it after closing the browser.";
   document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>display(b.dataset.view));
   $("questions").onsubmit=e=>{e.preventDefault();display("review");};
-  $("composer").onsubmit=e=>{e.preventDefault();talk($("message").value);};
-  $("message").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();talk($("message").value);}};
+  const composer = $("composer");
+  const message = $("message");
+  message.setAttribute("enterkeyhint", "send");
+  composer.onsubmit = event => {
+    event.preventDefault();
+    if (replying || !message.value.trim()) return;
+    message.focus({preventScroll:true});
+    void talk(message.value);
+  };
+  let composing = false;
+  message.addEventListener("compositionstart", () => { composing = true; });
+  message.addEventListener("compositionend", () => { composing = false; });
+  message.addEventListener("keydown", event => {
+    if (event.key !== "Enter" || event.shiftKey || event.altKey || event.ctrlKey ||
+        event.metaKey || composing || event.isComposing || event.keyCode === 229) return;
+    event.preventDefault();
+    if (!event.repeat && !replying) composer.requestSubmit();
+  });
 
   $("downloadBrief").onclick=()=>download("taking-flight-brief.txt",briefText());
   $("downloadChat").onclick=()=>download("little-bird-transcript.txt",chatText());
@@ -299,7 +338,7 @@ import guide from "./guide.mjs";
   $("delivery").onsubmit=submit;
   $("clearDraft").onclick=()=>{
     if(deliveryPending || !confirm("Start over? This clears your chat, draft and contact details from this browser.")) return;
-    activeAI?.abort();
+    activeAI?.abort(); hidePendingReply();
     $("summary").replaceChildren();
     ai.checked=false;revision++;replying=false;state=fresh();lastSubmission="";$("delivery").reset();$("deliveryStatus").textContent="";$("message").value="";$("composer").querySelector("button").disabled=false;
     keep.checked=false;for(const f of fields) $("field-"+f.key).value="";
