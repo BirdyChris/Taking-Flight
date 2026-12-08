@@ -2,17 +2,19 @@
   const script = document.currentScript;
   if (!script || !script.parentElement) return;
   const asset = new URL(".",script.src);
+  // Netlify places its collaboration drawer over the bottom edge of Deploy Previews.
+  const reviewPreview = /^deploy-preview-\d+--[^.]+\.netlify\.app$/i.test(location.hostname);
   const host = document.createElement("div");
   script.parentElement.append(host);
   const root = host.attachShadow({mode:"open"});
   const style = document.createElement("style");
   style.textContent = `
-    :host{font:15px Outfit,system-ui,sans-serif;color:#fafbf4}
+    :host{font:15px Outfit,system-ui,sans-serif;color:#fafbf4;--tf-review-clearance:${reviewPreview ? "72px" : "0px"}}
     button{font:inherit;cursor:pointer}
-    .launcher{position:fixed;z-index:9991;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;border:1px solid #626353;background:#1b1d19;color:white;padding:6px 17px 6px 9px;border-radius:36px;box-shadow:0 5px 26px #0005;text-align:left}
+    .launcher{position:fixed;z-index:9991;right:max(18px,env(safe-area-inset-right));bottom:max(18px,var(--tf-review-clearance),env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;border:1px solid #626353;background:#1b1d19;color:white;padding:6px 17px 6px 9px;border-radius:36px;box-shadow:0 5px 26px #0005;text-align:left}
     .launcher:hover{background:#30342b}.launcher:focus-visible{outline:3px solid #ffce51;outline-offset:4px}
     .launcher img{width:42px;height:44px;object-fit:contain}.launcher span{font-size:15px;font-weight:650}
-    dialog{position:fixed;inset:auto max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) auto;width:min(412px,calc(100vw - 24px));height:min(635px,calc(100dvh - 32px));padding:0;margin:0;border:1px solid #818474;border-radius:20px;overflow:hidden;box-shadow:0 18px 65px #0005;background:#fffef9}
+    dialog{position:fixed;inset:auto max(18px,env(safe-area-inset-right)) max(18px,var(--tf-review-clearance),env(safe-area-inset-bottom)) auto;width:min(412px,calc(100vw - 24px));height:min(635px,calc(100dvh - max(32px,calc(var(--tf-review-clearance) + 16px))));padding:0;margin:0;border:1px solid #818474;border-radius:20px;overflow:hidden;box-shadow:0 18px 65px #0005;background:#fffef9}
     dialog[open]{display:flex;flex-direction:column}
     dialog.expanded{inset:0;margin:auto;width:min(860px,94vw);height:92dvh}
     dialog::backdrop{background:#0c120b36}
@@ -27,14 +29,14 @@
     .window-icon:hover{color:#ffdc78}
     .window-icon svg{pointer-events:none}
     .toolbar .reset{color:#ffdc78}
-    .launcher.mini{border-radius:13px 13px 0 0;bottom:0;padding:6px 14px;min-height:46px}
+    .launcher.mini{border-radius:13px 13px 0 0;bottom:var(--tf-review-clearance);padding:6px 14px;min-height:46px}
     .mini img{width:29px;height:32px}
     .mini::after{content:"⌃";margin-left:18px}
     @media(max-width:600px),(max-height:500px) and (pointer:coarse){
       dialog,dialog.expanded{inset:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom)}
       .toolbar{padding-top:max(6px,env(safe-area-inset-top))}
       .size{display:none}
-      .launcher{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+      .launcher{right:12px;bottom:max(12px,var(--tf-review-clearance),env(safe-area-inset-bottom))}
       .launcher.mini{padding-bottom:max(6px,env(safe-area-inset-bottom))}
     }
     @media(max-width:355px){.toolbar img{display:none}.toolbar button{padding:0 5px}}
